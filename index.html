@@ -300,6 +300,103 @@
       cursor: pointer;
     }
 
+    .sponsor-card {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(16, 56, 50, 0.72), rgba(14, 15, 25, 0.96));
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), 0 0 16px rgba(250, 204, 21, 0.12);
+    }
+
+    .sponsor-badge-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .sponsor-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #09090f;
+      background: linear-gradient(90deg, #fde047, #f59e0b);
+      padding: 4px 11px;
+      border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(250, 204, 21, 0.35);
+    }
+
+    .sponsor-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .sponsor-link:hover {
+      border-color: rgba(250, 204, 21, 0.8);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .sponsor-link:active {
+      transform: scale(0.98);
+    }
+
+    .sponsor-logo-img {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 12px;
+      flex-shrink: 0;
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      background: #0e3a34;
+    }
+
+    .sponsor-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sponsor-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .sponsor-promo {
+      font-size: 12px;
+      line-height: 1.42;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .promo-code-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(250, 204, 21, 0.2);
+      border: 1px dashed rgba(250, 204, 21, 0.75);
+      color: #fde047;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .sponsor-cta {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fde047;
+    }
+
     .player-header {
       display: flex;
       justify-content: space-between;
@@ -1042,6 +1139,20 @@
         <h2 style="margin:0 0 8px; font-size:22px;">Serata Conclusa</h2>
         <p class="subtitle" style="margin:0;">THE 100's — EPISODIO ZERO è terminato. Grazie per aver giocato con ICONIKA!</p>
 
+        <div class="sponsor-card">
+          <div class="sponsor-badge-row">
+            <span class="sponsor-tag">⭐ SPONSOR UFFICIALE ⭐</span>
+          </div>
+          <a class="sponsor-link" href="https://divaejewelrystore.it/" target="_blank" rel="noopener noreferrer">
+            <img class="sponsor-logo-img" src="./divae-logo.jpg" alt="DIVAE Jewelry Store" />
+            <div class="sponsor-copy">
+              <div class="sponsor-title">DIVAE Jewelry Store</div>
+              <div class="sponsor-promo">Accedi allo store e inserisci il codice <span class="promo-code-pill">ICONIKA10</span> per il <strong>10% di sconto</strong>.</div>
+              <span class="sponsor-cta">Vai sul sito con ICONIKA10 →</span>
+            </div>
+          </a>
+        </div>
+
         <div class="ig-box">
           <p style="margin:0; font-size:13px; color:#e2e8f0; line-height:1.45;">
             Per restare aggiornati sugli eventi ICONIKA segui la nostra pagina Instagram
@@ -1086,6 +1197,20 @@
       <input id="nickInput" type="text" maxlength="20" placeholder="Es. Alex" />
 
       <button id="joinBtn" class="btn-primary">ENTRA NEL GAME</button>
+
+      <div class="sponsor-card">
+        <div class="sponsor-badge-row">
+          <span class="sponsor-tag">⭐ SPONSOR UFFICIALE ⭐</span>
+        </div>
+        <a class="sponsor-link" href="https://divaejewelrystore.it/" target="_blank" rel="noopener noreferrer">
+          <img class="sponsor-logo-img" src="./divae-logo.jpg" alt="DIVAE Jewelry Store" />
+          <div class="sponsor-copy">
+            <div class="sponsor-title">DIVAE Jewelry Store</div>
+            <div class="sponsor-promo">Accedi allo store e usa il codice <span class="promo-code-pill">ICONIKA10</span> per ottenere il <strong>10% di sconto</strong>.</div>
+            <span class="sponsor-cta">Clicca qui e usa ICONIKA10 →</span>
+          </div>
+        </a>
+      </div>
     </section>
 
     <section id="playerView" class="card hidden">
