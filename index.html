@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ICONIKA • THE 100's — EPISODIO ZERO</title>
+  <title>CHAOS • THE 100's — EPISODIO ZERO</title>
   <style>
     :root {
       --bg: #07070c;
@@ -74,6 +74,15 @@
       min-width: 0;
       flex: 1 1 auto;
       overflow: hidden;
+    }
+
+    .header-brand-logo {
+      height: 34px;
+      width: auto;
+      max-width: 110px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
     }
 
     .badge-ep {
@@ -184,10 +193,19 @@
       overflow: hidden;
     }
 
-    .logo-wrap canvas {
+    .brand-logo-img {
+      width: 168px;
+      height: 168px;
+      object-fit: contain;
       display: block;
-      max-width: 100%;
-      height: auto;
+      filter: drop-shadow(0 8px 22px rgba(236, 72, 153, 0.25));
+    }
+
+    .brand-logo-sm {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      display: block;
     }
 
     h1 {
@@ -1116,7 +1134,7 @@
 
   <header class="topbar">
     <div class="brand-left">
-      <canvas id="headerLogo" width="92" height="36"></canvas>
+      <img class="header-brand-logo" src="./chaos_logo.PNG" alt="CHAOS" />
       <span class="badge-ep">THE 100's • EP. ZERO</span>
     </div>
     <div class="top-actions">
@@ -1132,12 +1150,12 @@
 
     <section id="endedView" class="card hidden">
       <div class="logo-wrap">
-        <canvas id="endedLogo" width="220" height="84"></canvas>
+        <img class="brand-logo-img" src="./chaos_logo.PNG" alt="CHAOS" />
       </div>
       <div class="ended-box">
         <div style="font-size:38px; margin-bottom:10px;">✨</div>
         <h2 style="margin:0 0 8px; font-size:22px;">Serata Conclusa</h2>
-        <p class="subtitle" style="margin:0;">THE 100's — EPISODIO ZERO è terminato. Grazie per aver giocato con ICONIKA!</p>
+        <p class="subtitle" style="margin:0;">THE 100's — EPISODIO ZERO è terminato. Grazie per aver giocato con CHAOS!</p>
 
         <div class="sponsor-card">
           <div class="sponsor-badge-row">
@@ -1147,17 +1165,17 @@
             <img class="sponsor-logo-img" src="./divae-logo.jpg" alt="DIVAE Jewelry Store" />
             <div class="sponsor-copy">
               <div class="sponsor-title">DIVAE Jewelry Store</div>
-              <div class="sponsor-promo">Accedi allo store e inserisci il codice <span class="promo-code-pill">ICONIKA10</span> per il <strong>10% di sconto</strong>.</div>
-              <span class="sponsor-cta">Vai sul sito con ICONIKA10 →</span>
+              <div class="sponsor-promo">Accedi allo store e inserisci il codice <span class="promo-code-pill">CHAOS10</span> per il <strong>10% di sconto</strong>.</div>
+              <span class="sponsor-cta">Vai sul sito con CHAOS10 →</span>
             </div>
           </a>
         </div>
 
         <div class="ig-box">
           <p style="margin:0; font-size:13px; color:#e2e8f0; line-height:1.45;">
-            Per restare aggiornati sugli eventi ICONIKA segui la nostra pagina Instagram
+            Per restare aggiornati sugli eventi CHAOS segui la nostra pagina Instagram
           </p>
-          <a class="ig-link" href="https://www.instagram.com/IconikaCatania/" target="_blank" rel="noopener noreferrer">
+          <a class="ig-link" href="https://www.instagram.com/ChaosCatania/" target="_blank" rel="noopener noreferrer">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <defs>
                 <linearGradient id="igGrad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
@@ -1170,7 +1188,7 @@
               <circle cx="12" cy="12" r="4.2" stroke="url(#igGrad)" stroke-width="2.2" />
               <circle cx="17.3" cy="6.7" r="1.3" fill="url(#igGrad)" />
             </svg>
-            <span>IconikaCatania</span>
+            <span>ChaosCatania</span>
           </a>
         </div>
       </div>
@@ -1178,7 +1196,7 @@
 
     <section id="checkinView" class="card">
       <div class="logo-wrap">
-        <canvas id="heroLogo" width="240" height="92"></canvas>
+        <img class="brand-logo-img" src="./chaos_logo.PNG" alt="CHAOS" />
       </div>
       <h1>THE 100's — EPISODIO ZERO</h1>
       <p class="subtitle">100 giocatori. 1 bracciale. 4 round per decidere musica, luci e atmosfera. Alla fine gira la Ruota del Master per 5 premi esclusivi.</p>
@@ -1206,8 +1224,8 @@
           <img class="sponsor-logo-img" src="./divae-logo.jpg" alt="DIVAE Jewelry Store" />
           <div class="sponsor-copy">
             <div class="sponsor-title">DIVAE Jewelry Store</div>
-            <div class="sponsor-promo">Accedi allo store e usa il codice <span class="promo-code-pill">ICONIKA10</span> per ottenere il <strong>10% di sconto</strong>.</div>
-            <span class="sponsor-cta">Clicca qui e usa ICONIKA10 →</span>
+            <div class="sponsor-promo">Accedi allo store e usa il codice <span class="promo-code-pill">CHAOS10</span> per ottenere il <strong>10% di sconto</strong>.</div>
+            <span class="sponsor-cta">Clicca qui e usa CHAOS10 →</span>
           </div>
         </a>
       </div>
@@ -1263,7 +1281,7 @@
           <span id="missionProgressPill" class="mission-progress-pill">0 / 10</span>
         </div>
         <p style="font-size:11.5px; color:#cbd5e1; margin:0 0 8px; line-height:1.4;">
-          Il <strong>primo giocatore</strong> che completa tutte e 10 le missioni vince una <strong>Drink Card ICONIKA</strong> valida per la settimana successiva (verifica prove allo staff).
+          Il <strong>primo giocatore</strong> che completa tutte e 10 le missioni vince una <strong>Drink Card CHAOS</strong> valida per la settimana successiva (verifica prove allo staff).
         </p>
 
         <div class="mission-group-title">Automatiche nell'app (5)</div>
@@ -1338,11 +1356,11 @@
         <div id="wheelLoseArea" class="hidden" style="padding:18px 8px;">
           <div style="font-size:42px; margin-bottom:8px;">🔥</div>
           <h3 style="margin:0 0 8px;">Grazie per aver giocato!</h3>
-          <p class="subtitle">I 5 premi speciali sono stati assegnati o questo giro era vuoto, ma la festa continua in pista con ICONIKA!</p>
+          <p class="subtitle">I 5 premi speciali sono stati assegnati o questo giro era vuoto, ma la festa continua in pista con CHAOS!</p>
         </div>
 
         <div id="wheelWinArea" class="hidden winner-pass">
-          <div class="logo-wrap"><canvas id="passLogo" width="160" height="58"></canvas></div>
+          <div class="logo-wrap"><img class="brand-logo-sm" src="./chaos_logo.PNG" alt="CHAOS" /></div>
           <div style="font-size:11px; font-weight:900; letter-spacing:0.12em; color:#f9a8d4;">PASS VINCITORE UFFICIALE</div>
           <div id="winPrizeText" class="prize-box">DRINK OMAGGIO</div>
           <div id="winPlayerMeta" style="font-size:13px; font-weight:700;">Bracciale #--</div>
@@ -1458,6 +1476,8 @@
 
   <script>
     const BUILD_TAG = 'v6_2026_11_26_ios_fix';
+    const CHAOS_LOGO_SRC = './chaos_logo.PNG';
+
     const GENRES = {
       red: { name: 'ROSSO', genre: 'TECHNO HOUSE', hex: '#ef4444', bg: 'linear-gradient(145deg, #ef4444, #991b1b)' },
       blue: { name: 'BLU', genre: 'REGGAETON', hex: '#3b82f6', bg: 'linear-gradient(145deg, #3b82f6, #1e3a8a)' },
@@ -1499,9 +1519,9 @@
     const STAFF_PIN = '2026';
     const DEFAULT_DB_URL = 'https://iconika-100s-default-rtdb.europe-west1.firebasedatabase.app';
 
-    const STORAGE_KEY = 'iconika_100s_state_v6';
-    const PLAYER_KEY = 'iconika_100s_player_v6';
-    const DB_KEY = 'iconika_100s_db_url';
+    const STORAGE_KEY = 'chaos_100s_state_v6';
+    const PLAYER_KEY = 'chaos_100s_player_v6';
+    const DB_KEY = 'chaos_100s_db_url';
 
     function isValidStaffPin(enteredPin) {
       if (enteredPin === null) return false;
@@ -1592,80 +1612,6 @@
       return getSessionActivePlayers().find(item => Number(item.bracelet) === target) || null;
     }
 
-    function drawIconikaLogo(canvas) {
-      if (!canvas) return;
-      const baseW = Number(canvas.dataset.baseW || canvas.getAttribute('width') || 200);
-      const baseH = Number(canvas.dataset.baseH || canvas.getAttribute('height') || 70);
-      canvas.dataset.baseW = baseW;
-      canvas.dataset.baseH = baseH;
-
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = baseW;
-      const h = baseH;
-      canvas.style.width = w + 'px';
-      canvas.style.height = h + 'px';
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-
-      const ctx = canvas.getContext('2d');
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.scale(dpr, dpr);
-
-      const cx = w / 2;
-      const cy = h * 0.56;
-
-      ctx.save();
-      for (let i = 0; i < 4; i++) {
-        ctx.beginPath();
-        ctx.strokeStyle = i % 2 === 0 ? 'rgba(139, 92, 246, 0.55)' : 'rgba(236, 72, 153, 0.45)';
-        ctx.lineWidth = Math.max(1.5, w * 0.012);
-        const amp = h * (0.24 - i * 0.03);
-        const startX = w * 0.16;
-        const endX = w * 0.84;
-        for (let x = startX; x <= endX; x += 3) {
-          const t = (x - startX) / (endX - startX);
-          const y = cy - Math.sin(t * Math.PI * 3 + i * 0.35) * amp * Math.sin(t * Math.PI);
-          if (x === startX) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      }
-      ctx.restore();
-
-      const subSize = Math.max(6, Math.round(w * 0.036));
-      ctx.font = `700 ${subSize}px sans-serif`;
-      ctx.fillStyle = '#e2e8f0';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('E N J O Y   Y O U R   N I G H T', cx, cy - h * 0.25);
-
-      const mainSize = Math.max(16, Math.round(w * 0.155));
-      ctx.font = `900 ${mainSize}px "Arial Black", Impact, sans-serif`;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, cy - mainSize * 0.88, w, mainSize * 0.34);
-      ctx.clip();
-      ctx.fillStyle = '#ec4899';
-      ctx.fillText('ICONIKA', cx, cy - mainSize * 0.24);
-      ctx.restore();
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, cy + mainSize * 0.34, w, mainSize * 0.36);
-      ctx.clip();
-      ctx.fillStyle = '#ec4899';
-      ctx.fillText('ICONIKA', cx, cy + mainSize * 0.24);
-      ctx.restore();
-
-      ctx.fillStyle = '#ffffff';
-      ctx.shadowColor = 'rgba(236, 72, 153, 0.45)';
-      ctx.shadowBlur = 8;
-      ctx.fillText('ICONIKA', cx, cy);
-      ctx.shadowBlur = 0;
-    }
-
     function drawQRCode(canvas, text) {
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -1693,7 +1639,7 @@
       const cleanOrigin = window.location.origin && window.location.origin !== 'null'
         ? window.location.origin
         : 'https://dadox993.github.io';
-      const cleanPath = window.location.pathname || '/Iconika-100s/';
+      const cleanPath = window.location.pathname || '/Chaos-100s/';
       const url = new URL(cleanOrigin + cleanPath);
       if (dbUrl) url.searchParams.set('db', dbUrl);
       url.searchParams.set('v', BUILD_TAG);
@@ -1912,7 +1858,7 @@
           <div class="mission-win-banner">
             <div style="font-size:28px; margin-bottom:6px;">🏆🍹</div>
             <div style="font-size:15px; font-weight:900; color:#fde047; line-height:1.35; margin-bottom:8px;">
-              Complimenti, hai portato a termine le missioni, hai vinto un Drink omaggiato da Iconika
+              Complimenti, hai portato a termine le missioni, hai vinto un Drink omaggiato da CHAOS
             </div>
             <div style="font-size:12px; color:#f9a8d4; font-weight:800; margin-bottom:6px;">
               Drink Card settimana successiva • Bracciale #${player.bracelet} (${player.nick})
@@ -1944,7 +1890,7 @@
       } else if (winner) {
         outcomeEl.innerHTML = `
           <div class="mission-taken-banner">
-            La Drink Card ICONIKA è già stata conquistata per primo dal <strong>Bracciale #${winner.bracelet} (${winner.nick})</strong> alle ${winner.time}. Continua comunque a completare le sfide per divertirti in pista!
+            La Drink Card CHAOS è già stata conquistata per primo dal <strong>Bracciale #${winner.bracelet} (${winner.nick})</strong> alle ${winner.time}. Continua comunque a completare le sfide per divertirti in pista!
           </div>
         `;
       } else if (totalDone >= 10) {
@@ -2768,46 +2714,46 @@
       poster.height = 1100;
       const ctx = poster.getContext('2d');
 
+      const drawPosterRest = () => {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 42px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText("THE 100's — EPISODIO ZERO", 400, 290);
+
+        ctx.fillStyle = '#f9a8d4';
+        ctx.font = '700 24px sans-serif';
+        ctx.fillText('INQUADRA IL QR • ENTRA NEL GAME', 400, 340);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(190, 390, 420, 420);
+        const qrSrc = document.getElementById('qrCanvas');
+        ctx.drawImage(qrSrc, 210, 410, 380, 380);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 20px sans-serif';
+        ctx.fillText('100 Giocatori • 4 Round • Ruota Finale con 5 Premi', 400, 880);
+
+        const link = document.createElement('a');
+        link.download = 'CHAOS-THE100S-QR.png';
+        link.href = poster.toDataURL('image/png');
+        link.click();
+      };
+
       ctx.fillStyle = '#07070c';
       ctx.fillRect(0, 0, 800, 1100);
 
-      const tmpLogo = document.createElement('canvas');
-      tmpLogo.width = 460;
-      tmpLogo.height = 170;
-      drawIconikaLogo(tmpLogo);
-      ctx.drawImage(tmpLogo, 170, 60, 460, 170);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 42px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText("THE 100's — EPISODIO ZERO", 400, 290);
-
-      ctx.fillStyle = '#f9a8d4';
-      ctx.font = '700 24px sans-serif';
-      ctx.fillText('INQUADRA IL QR • ENTRA NEL GAME', 400, 340);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(190, 390, 420, 420);
-      const qrSrc = document.getElementById('qrCanvas');
-      ctx.drawImage(qrSrc, 210, 410, 380, 380);
-
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '600 20px sans-serif';
-      ctx.fillText('100 Giocatori • 4 Round • Ruota Finale con 5 Premi', 400, 880);
-
-      const link = document.createElement('a');
-      link.download = 'ICONIKA-THE100S-QR.png';
-      link.href = poster.toDataURL('image/png');
-      link.click();
+      const logoImg = new Image();
+      logoImg.onload = () => {
+        ctx.drawImage(logoImg, 310, 45, 180, 180);
+        drawPosterRest();
+      };
+      logoImg.onerror = drawPosterRest;
+      logoImg.src = CHAOS_LOGO_SRC;
     });
 
-    drawIconikaLogo(document.getElementById('headerLogo'));
-    drawIconikaLogo(document.getElementById('heroLogo'));
-    drawIconikaLogo(document.getElementById('endedLogo'));
-    drawIconikaLogo(document.getElementById('passLogo'));
     drawWheel();
     pullState();
     renderAll();
   </script>
 </body>
-</html>
+  </html>
