@@ -70,19 +70,21 @@
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       min-width: 0;
       flex: 1 1 auto;
       overflow: hidden;
     }
 
     .header-brand-logo {
-      height: 36px;
+      height: 52px;
       width: auto;
-      max-width: 115px;
+      max-width: 150px;
       object-fit: contain;
       display: block;
       flex-shrink: 0;
+      transform: scale(1.18);
+      transform-origin: left center;
     }
 
     .badge-ep {
@@ -194,18 +196,20 @@
     }
 
     .brand-logo-img {
-      width: 176px;
-      height: 176px;
+      width: 245px;
+      height: 245px;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 8px 22px rgba(236, 72, 153, 0.28));
+      margin: -18px auto;
+      filter: drop-shadow(0 8px 22px rgba(236, 72, 153, 0.35));
     }
 
     .brand-logo-sm {
-      width: 100px;
-      height: 100px;
+      width: 135px;
+      height: 135px;
       object-fit: contain;
       display: block;
+      margin: -10px auto;
     }
 
     h1 {
@@ -1475,7 +1479,7 @@
   </main>
 
   <script>
-    const BUILD_TAG = 'v6_2026_12_03_chaos_logo2';
+    const BUILD_TAG = 'v6_2026_12_03_chaos_logo2_xl';
     const CHAOS_LOGO_SRC = './chaos_logo_2.png';
 
     const GENRES = {
@@ -2744,7 +2748,7 @@
 
       const logoImg = new Image();
       logoImg.onload = () => {
-        ctx.drawImage(logoImg, 310, 45, 180, 180);
+        ctx.drawImage(logoImg, 275, 25, 250, 250);
         drawPosterRest();
       };
       logoImg.onerror = drawPosterRest;
