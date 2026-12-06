@@ -269,6 +269,40 @@
       margin-bottom: 8px;
     }
 
+    .imminent-event-banner {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(236, 72, 153, 0.14);
+      border: 1px solid rgba(236, 72, 153, 0.48);
+      margin-bottom: 14px;
+    }
+
+    .imminent-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #09090f;
+      background: #f9a8d4;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .imminent-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .imminent-date {
+      font-size: 12px;
+      color: #f9a8d4;
+      margin-top: 2px;
+      font-weight: 700;
+    }
+
     .legend-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -324,6 +358,23 @@
     input:focus, select:focus, textarea:focus {
       border-color: var(--pink);
       box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--pink);
+      margin: 0;
     }
 
     .btn-primary {
@@ -402,6 +453,11 @@
       border: 1px solid var(--border);
     }
 
+    .event-card.imminent {
+      border-color: rgba(236, 72, 153, 0.55);
+      box-shadow: 0 0 22px rgba(236, 72, 153, 0.16);
+    }
+
     .event-poster-img {
       width: 100%;
       max-height: 340px;
@@ -412,6 +468,13 @@
 
     .event-body {
       padding: 14px;
+    }
+
+    .event-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
     }
 
     .event-date-pill {
@@ -425,7 +488,18 @@
       border: 1px solid rgba(236, 72, 153, 0.4);
       padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 6px;
+    }
+
+    .event-next-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #052e16;
+      background: #6ee7b7;
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
     .event-title {
@@ -441,6 +515,25 @@
       line-height: 1.45;
       color: #cbd5e1;
       white-space: pre-line;
+    }
+
+    .event-poster-list-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(236, 72, 153, 0.55);
+      background: rgba(236, 72, 153, 0.18);
+      color: #fbcfe8;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .poster-inline-form {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .guest-entry-card {
@@ -493,6 +586,29 @@
       background: #10b981;
       border-color: #6ee7b7;
       color: #052e16;
+    }
+
+    .master-event-item {
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .master-event-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .master-event-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .sponsor-card {
@@ -1325,14 +1441,14 @@
 
   <main class="container">
 
-    <!-- FACCIATA HOME: LOGO + ACCESSO THE 100's + METTITI IN LISTA + CALENDARIO EVENTI -->
+    <!-- FACCIATA HOME: LOGO + ACCESSO THE 100's + LISTA SERATA IMMINENTE + CALENDARIO EVENTI -->
     <div id="homeView">
       <section class="card">
         <div class="logo-wrap">
           <img class="brand-logo-img" src="./chaos_logo_2.png" alt="CHAOS" />
         </div>
         <h1>CHAOS</h1>
-        <p class="subtitle">Mettiti in lista per la prossima serata, scopri gli appuntamenti con le locandine oppure entra direttamente in <strong>THE 100's</strong>.</p>
+        <p class="subtitle">Mettiti in lista per la serata imminente, consulta i prossimi appuntamenti oppure entra in <strong>THE 100's</strong>.</p>
 
         <div class="game-launcher-box">
           <div class="game-launcher-badge">🎮 SEZIONE GIOCO LIVE</div>
@@ -1342,12 +1458,13 @@
         </div>
 
         <h2 class="section-title">📋 Mettiti in Lista</h2>
-        <p class="section-sub">Compila i tuoi dati per inserire il tuo nominativo nella lista della serata.</p>
+        <p class="section-sub">L'inserimento in lista è attivo esclusivamente per la <strong>serata imminente</strong>:</p>
 
-        <label for="listEventSelect">Serata / Evento</label>
-        <select id="listEventSelect">
-          <option value="Prossima serata CHAOS">Prossima serata CHAOS</option>
-        </select>
+        <div class="imminent-event-banner">
+          <span class="imminent-tag">🔥 SERATA IMMINENTE</span>
+          <div id="imminentEventTitle" class="imminent-name">CHAOS • THE 100's — EPISODIO ZERO</div>
+          <div id="imminentEventDate" class="imminent-date">Prossima serata CHAOS</div>
+        </div>
 
         <label for="listFirstName">Nome</label>
         <input id="listFirstName" type="text" maxlength="40" placeholder="Es. Marco" />
@@ -1624,6 +1741,12 @@
           <h3 style="margin:0;">Lista Iscritti (Privata Organizzatore)</h3>
           <span id="guestCountBadge" class="mission-progress-pill">0 iscritti</span>
         </div>
+
+        <label for="masterGuestFilterSelect">Filtra per serata</label>
+        <select id="masterGuestFilterSelect" style="margin-bottom:8px;">
+          <option value="ALL">Tutte le serate</option>
+        </select>
+
         <div class="btn-row">
           <button id="copyGuestListBtn" class="btn-secondary">Copia Elenco</button>
           <button id="clearGuestListBtn" class="btn-secondary" style="color:#fca5a5;">Svuota Lista</button>
@@ -1650,6 +1773,16 @@
 
         <label for="evPosterUrlInput">Oppure incolla link diretto immagine locandina</label>
         <input id="evPosterUrlInput" type="text" placeholder="Es. ./locandina-sabato.jpg o https://..." />
+
+        <label class="checkbox-row">
+          <input id="evIsImminentCheck" type="checkbox" checked />
+          <span>Imposta come <strong>Serata Imminente</strong> (lista attiva in Home)</span>
+        </label>
+
+        <label class="checkbox-row">
+          <input id="evAllowPosterListCheck" type="checkbox" />
+          <span>Consenti lista anche sotto questa locandina (se futura)</span>
+        </label>
 
         <button id="addEventBtn" class="btn-primary" style="margin-bottom:12px;">PUBBLICA EVENTO IN CALENDARIO</button>
 
@@ -1742,7 +1875,7 @@
   </main>
 
   <script>
-    const BUILD_TAG = 'v7_2026_12_06_home_lists_events';
+    const BUILD_TAG = 'v8_2026_12_06_imminent_list_only';
     const CHAOS_LOGO_SRC = './chaos_logo_2.png';
 
     const GENRES = {
@@ -1787,8 +1920,10 @@
         id: 'ev_default_1',
         title: "CHAOS • THE 100's — EPISODIO ZERO",
         dateLabel: 'Prossima serata CHAOS',
-        caption: 'Mettiti in lista qui sopra e preparati alla serata: 4 round di voto musicale, Vibe in pista, 10 missioni e Ruota del Master.',
-        poster: './chaos_logo_2.png'
+        caption: 'Mettiti in lista qui sopra per la serata imminente e preparati al game: 4 round di voto musicale, Vibe in pista, 10 missioni e Ruota del Master.',
+        poster: './chaos_logo_2.png',
+        isImminent: true,
+        allowPosterList: false
       }
     ];
 
@@ -1796,8 +1931,8 @@
     const STAFF_PIN = '2026';
     const DEFAULT_DB_URL = 'https://iconika-100s-default-rtdb.europe-west1.firebasedatabase.app';
 
-    const STORAGE_KEY = 'chaos_100s_state_v7';
-    const PLAYER_KEY = 'chaos_100s_player_v7';
+    const STORAGE_KEY = 'chaos_100s_state_v8';
+    const PLAYER_KEY = 'chaos_100s_player_v8';
     const DB_KEY = 'chaos_100s_db_url';
 
     function isValidStaffPin(enteredPin) {
@@ -1866,6 +2001,7 @@
     let lastAnnouncedDuration = 0;
     let lastAnnouncedVerdictKey = '';
     let uploadedPosterDataUrl = '';
+    let openPosterFormEventId = '';
 
     function triggerVibrate(pattern) {
       if (navigator.vibrate) {
@@ -1874,9 +2010,18 @@
     }
 
     function getEventsList() {
-      return Array.isArray(gameState.events) && gameState.events.length > 0
+      const list = Array.isArray(gameState.events) && gameState.events.length > 0
         ? gameState.events
         : DEFAULT_EVENTS;
+      return list.map((ev, idx) => Object.assign({}, ev, {
+        isImminent: Boolean(ev.isImminent),
+        allowPosterList: Boolean(ev.allowPosterList)
+      }));
+    }
+
+    function getImminentEvent() {
+      const list = getEventsList();
+      return list.find(e => e.isImminent) || list[0];
     }
 
     function getGuestList() {
@@ -2051,31 +2196,106 @@
         .replace(/"/g, '&quot;');
     }
 
+    async function addGuestToEvent(firstName, lastName, phone, eventObj) {
+      await pullState();
+      const list = getGuestList();
+      list.push({
+        id: 'guest_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        firstName,
+        lastName,
+        phone,
+        eventId: eventObj.id,
+        eventTitle: eventObj.title,
+        checked: false,
+        createdAt: Date.now()
+      });
+      gameState.guestList = list;
+      await pushState();
+    }
+
     function renderHomeSections() {
       const events = getEventsList();
-      const selectEl = document.getElementById('listEventSelect');
-      const prevVal = selectEl.value;
-      selectEl.innerHTML = events.map(ev =>
-        `<option value="${escapeHtml(ev.title)}">${escapeHtml(ev.title)} (${escapeHtml(ev.dateLabel || '')})</option>`
-      ).join('');
-      if (prevVal && events.some(e => e.title === prevVal)) {
-        selectEl.value = prevVal;
-      }
+      const imminent = getImminentEvent();
+
+      document.getElementById('imminentEventTitle').textContent = imminent.title;
+      document.getElementById('imminentEventDate').textContent = imminent.dateLabel || 'Serata imminente CHAOS';
 
       const feedEl = document.getElementById('eventsFeedList');
       feedEl.innerHTML = events.map(ev => {
         const posterSrc = ev.poster && ev.poster.trim() ? ev.poster.trim() : CHAOS_LOGO_SRC;
+        const isNext = ev.id === imminent.id;
+        const canBookUnderPoster = !isNext && Boolean(ev.allowPosterList);
+        const isFormOpen = canBookUnderPoster && openPosterFormEventId === ev.id;
+
         return `
-          <article class="event-card">
+          <article class="event-card ${isNext ? 'imminent' : ''}">
             <img class="event-poster-img" src="${escapeHtml(posterSrc)}" alt="${escapeHtml(ev.title)}" />
             <div class="event-body">
-              ${ev.dateLabel ? `<span class="event-date-pill">${escapeHtml(ev.dateLabel)}</span>` : ''}
+              <div class="event-badges-row">
+                ${isNext ? '<span class="event-next-pill">Serata Imminente • Lista aperta sopra</span>' : ''}
+                ${ev.dateLabel ? `<span class="event-date-pill">${escapeHtml(ev.dateLabel)}</span>` : ''}
+              </div>
               <h3 class="event-title">${escapeHtml(ev.title)}</h3>
               <p class="event-caption">${escapeHtml(ev.caption)}</p>
+
+              ${canBookUnderPoster ? `
+                <button type="button" class="event-poster-list-btn" data-open-poster-list="${escapeHtml(ev.id)}">
+                  ${isFormOpen ? 'Chiudi modulo lista' : '📋 Mettiti in lista per questa data'}
+                </button>
+              ` : ''}
+
+              ${isFormOpen ? `
+                <div class="poster-inline-form">
+                  <label>Nome</label>
+                  <input type="text" maxlength="40" placeholder="Es. Marco" data-pf-first="${escapeHtml(ev.id)}" />
+                  <label>Cognome</label>
+                  <input type="text" maxlength="40" placeholder="Es. Rossi" data-pf-last="${escapeHtml(ev.id)}" />
+                  <label>Cellulare</label>
+                  <input type="tel" maxlength="25" placeholder="Es. +39 333 1234567" data-pf-phone="${escapeHtml(ev.id)}" />
+                  <button type="button" class="btn-primary" data-pf-submit="${escapeHtml(ev.id)}">CONFERMA LISTA PER QUESTA DATA</button>
+                  <div class="privacy-note">
+                    🔒 I tuoi dati restano privati e visibili solo all'organizzazione CHAOS.
+                  </div>
+                </div>
+              ` : ''}
             </div>
           </article>
         `;
       }).join('');
+
+      feedEl.querySelectorAll('[data-open-poster-list]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const evId = btn.dataset.openPosterList;
+          openPosterFormEventId = openPosterFormEventId === evId ? '' : evId;
+          renderHomeSections();
+        });
+      });
+
+      feedEl.querySelectorAll('[data-pf-submit]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const evId = btn.dataset.pfSubmit;
+          const evObj = events.find(e => e.id === evId);
+          if (!evObj) return;
+
+          const fEl = feedEl.querySelector(`[data-pf-first="${evId}"]`);
+          const lEl = feedEl.querySelector(`[data-pf-last="${evId}"]`);
+          const pEl = feedEl.querySelector(`[data-pf-phone="${evId}"]`);
+
+          const firstName = fEl ? fEl.value.trim() : '';
+          const lastName = lEl ? lEl.value.trim() : '';
+          const phone = pEl ? pEl.value.trim() : '';
+
+          if (!firstName || !lastName || !phone) {
+            alert('Compila Nome, Cognome e numero di Cellulare per metterti in lista.');
+            return;
+          }
+
+          await addGuestToEvent(firstName, lastName, phone, evObj);
+          openPosterFormEventId = '';
+          triggerVibrate(40);
+          alert(`Perfetto ${firstName} ${lastName}, sei stato inserito in lista per "${evObj.title}".`);
+        });
+      });
     }
 
     function getPlayerMissionProgress() {
@@ -2546,7 +2766,6 @@
         return;
       }
 
-      // activeScreen === 'game'
       if (gameState.phase === 'ended') {
         endedView.classList.remove('hidden');
         return;
@@ -2669,14 +2888,33 @@
         }
       }
 
-      // Render Lista Iscritti (privata Master)
-      const guests = getGuestList();
-      document.getElementById('guestCountBadge').textContent = `${guests.length} ${guests.length === 1 ? 'iscritto' : 'iscritti'}`;
+      const evs = getEventsList();
+      const imminent = getImminentEvent();
+
+      // Popola filtro lista iscritti in Master
+      const filterSelect = document.getElementById('masterGuestFilterSelect');
+      const prevFilter = filterSelect.value || 'ALL';
+      const uniqueTitles = Array.from(new Set(
+        evs.map(e => e.title).concat(getGuestList().map(g => g.eventTitle).filter(Boolean))
+      ));
+      filterSelect.innerHTML = `<option value="ALL">Tutte le serate</option>` +
+        uniqueTitles.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+      if (prevFilter === 'ALL' || uniqueTitles.includes(prevFilter)) {
+        filterSelect.value = prevFilter;
+      }
+
+      const selectedFilter = filterSelect.value || 'ALL';
+      const allGuests = getGuestList();
+      const filteredGuests = selectedFilter === 'ALL'
+        ? allGuests
+        : allGuests.filter(g => g.eventTitle === selectedFilter);
+
+      document.getElementById('guestCountBadge').textContent = `${filteredGuests.length} ${filteredGuests.length === 1 ? 'iscritto' : 'iscritti'}`;
       const guestBox = document.getElementById('masterGuestList');
-      if (guests.length === 0) {
-        guestBox.innerHTML = '<div class="log-row"><span style="color:var(--muted);">Nessun iscritto in lista al momento</span></div>';
+      if (filteredGuests.length === 0) {
+        guestBox.innerHTML = '<div class="log-row"><span style="color:var(--muted);">Nessun iscritto in lista per questa selezione</span></div>';
       } else {
-        guestBox.innerHTML = guests.slice().reverse().map(g => `
+        guestBox.innerHTML = filteredGuests.slice().reverse().map(g => `
           <div class="guest-entry-card ${g.checked ? 'checked' : ''}">
             <div class="guest-meta">
               <div class="guest-name">${escapeHtml(g.firstName)} ${escapeHtml(g.lastName)}</div>
@@ -2698,14 +2936,43 @@
       }
 
       // Render gestione eventi in Master
-      const evs = getEventsList();
       const masterEvBox = document.getElementById('masterEventsList');
-      masterEvBox.innerHTML = evs.map(ev => `
-        <div class="prize-chip">
-          <span><strong>${escapeHtml(ev.title)}</strong> (${escapeHtml(ev.dateLabel || '')})</span>
-          <button type="button" class="btn-mini-check" style="background:rgba(239,68,68,0.2); border-color:rgba(239,68,68,0.5); color:#fecaca;" data-evid="${escapeHtml(ev.id)}">Elimina</button>
-        </div>
-      `).join('');
+      masterEvBox.innerHTML = evs.map(ev => {
+        const isNext = ev.id === imminent.id;
+        return `
+          <div class="master-event-item">
+            <div class="master-event-top">
+              <span><strong>${escapeHtml(ev.title)}</strong> • ${escapeHtml(ev.dateLabel || '')}</span>
+              ${isNext ? '<span class="event-next-pill">Imminente</span>' : ''}
+            </div>
+            <div class="master-event-actions">
+              ${!isNext ? `<button type="button" class="btn-mini-check" data-set-imminent="${escapeHtml(ev.id)}">Imposta Imminente</button>` : ''}
+              ${!isNext ? `<button type="button" class="btn-mini-check" data-toggle-poster-list="${escapeHtml(ev.id)}">${ev.allowPosterList ? 'Lista locandina: ATTIVA' : 'Consenti lista sotto locandina'}</button>` : ''}
+              <button type="button" class="btn-mini-check" style="background:rgba(239,68,68,0.2); border-color:rgba(239,68,68,0.5); color:#fecaca;" data-evid="${escapeHtml(ev.id)}">Elimina</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      masterEvBox.querySelectorAll('[data-set-imminent]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const targetId = btn.dataset.setImminent;
+          gameState.events = getEventsList().map(e => Object.assign({}, e, {
+            isImminent: e.id === targetId
+          }));
+          await pushState();
+        });
+      });
+
+      masterEvBox.querySelectorAll('[data-toggle-poster-list]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const targetId = btn.dataset.togglePosterList;
+          gameState.events = getEventsList().map(e =>
+            e.id === targetId ? Object.assign({}, e, { allowPosterList: !e.allowPosterList }) : e
+          );
+          await pushState();
+        });
+      });
 
       masterEvBox.querySelectorAll('[data-evid]').forEach(btn => {
         btn.addEventListener('click', async () => {
@@ -2819,7 +3086,6 @@
       pushState();
     }
 
-    // Navigazione Home <-> THE 100's
     document.getElementById('openThe100sBtn').addEventListener('click', () => {
       activeScreen = 'game';
       renderAll();
@@ -2851,41 +3117,32 @@
       renderAll();
     });
 
-    // Inserimento in lista dal cliente
+    // Inserimento in lista per la serata imminente
     document.getElementById('submitListBtn').addEventListener('click', async () => {
       const firstName = document.getElementById('listFirstName').value.trim();
       const lastName = document.getElementById('listLastName').value.trim();
       const phone = document.getElementById('listPhone').value.trim();
-      const eventTitle = document.getElementById('listEventSelect').value;
+      const imminent = getImminentEvent();
 
       if (!firstName || !lastName || !phone) {
         alert('Compila Nome, Cognome e numero di Cellulare per metterti in lista.');
         return;
       }
 
-      await pullState();
-
-      const list = getGuestList();
-      list.push({
-        id: 'guest_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        firstName,
-        lastName,
-        phone,
-        eventTitle,
-        checked: false,
-        createdAt: Date.now()
-      });
-      gameState.guestList = list;
-      await pushState();
+      await addGuestToEvent(firstName, lastName, phone, imminent);
 
       document.getElementById('listFirstName').value = '';
       document.getElementById('listLastName').value = '';
       document.getElementById('listPhone').value = '';
 
       const confirmBox = document.getElementById('listConfirmationBox');
-      confirmBox.textContent = `✅ Perfetto ${firstName} ${lastName}, sei stato inserito in lista per "${eventTitle}". I tuoi dati restano privati per l'organizzazione.`;
+      confirmBox.textContent = `✅ Perfetto ${firstName} ${lastName}, sei stato inserito in lista per la serata imminente "${imminent.title}". I tuoi dati restano privati per l'organizzazione.`;
       confirmBox.classList.remove('hidden');
       triggerVibrate(40);
+    });
+
+    document.getElementById('masterGuestFilterSelect').addEventListener('change', () => {
+      renderMaster();
     });
 
     // Caricamento locandina da file in Regia Master
@@ -2916,6 +3173,8 @@
       const dateLabel = document.getElementById('evDateInput').value.trim();
       const caption = document.getElementById('evCaptionInput').value.trim();
       const urlVal = document.getElementById('evPosterUrlInput').value.trim();
+      const isImminent = document.getElementById('evIsImminentCheck').checked;
+      const allowPosterList = document.getElementById('evAllowPosterListCheck').checked;
 
       if (!title || !caption) {
         alert('Inserisci almeno il titolo e la didascalia dell\'evento.');
@@ -2923,13 +3182,18 @@
       }
 
       const poster = uploadedPosterDataUrl || urlVal || CHAOS_LOGO_SRC;
-      const currentEvents = getEventsList().filter(e => e.id !== 'ev_default_1');
+      let currentEvents = getEventsList().filter(e => e.id !== 'ev_default_1');
+      if (isImminent) {
+        currentEvents = currentEvents.map(e => Object.assign({}, e, { isImminent: false }));
+      }
       currentEvents.unshift({
         id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
         title,
         dateLabel: dateLabel || 'Prossimo appuntamento CHAOS',
         caption,
-        poster
+        poster,
+        isImminent,
+        allowPosterList: !isImminent && allowPosterList
       });
       gameState.events = currentEvents;
       await pushState();
@@ -2939,12 +3203,18 @@
       document.getElementById('evCaptionInput').value = '';
       document.getElementById('evPosterUrlInput').value = '';
       document.getElementById('evPosterFileInput').value = '';
+      document.getElementById('evAllowPosterListCheck').checked = false;
       uploadedPosterDataUrl = '';
       alert('Evento pubblicato nel Calendario Eventi!');
     });
 
     document.getElementById('copyGuestListBtn').addEventListener('click', async () => {
-      const guests = getGuestList();
+      const selectedFilter = document.getElementById('masterGuestFilterSelect').value || 'ALL';
+      const allGuests = getGuestList();
+      const guests = selectedFilter === 'ALL'
+        ? allGuests
+        : allGuests.filter(g => g.eventTitle === selectedFilter);
+
       if (guests.length === 0) {
         alert('La lista è vuota.');
         return;
@@ -3288,4 +3558,4 @@
     renderAll();
   </script>
 </body>
-          </html>
+  </html>
