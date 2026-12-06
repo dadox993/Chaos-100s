@@ -454,23 +454,6 @@
       box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
     }
 
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
-      color: #e2e8f0;
-      cursor: pointer;
-    }
-
-    .checkbox-row input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--pink);
-      margin: 0;
-    }
-
     .btn-primary {
       width: 100%;
       padding: 15px;
@@ -704,6 +687,54 @@
       font-size: 11.5px;
       font-weight: 800;
       color: #fde047;
+    }
+
+    .client-extras-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .client-extras-title {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      margin: 0 0 10px;
+      text-align: center;
+    }
+
+    .client-extras-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-client-game {
+      padding: 12px 10px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(236, 72, 153, 0.55);
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(139, 92, 246, 0.2));
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1.25;
+    }
+
+    .btn-client-drink {
+      padding: 12px 10px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.2), rgba(217, 119, 6, 0.16));
+      color: #fef08a;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1.25;
     }
 
     .player-header {
@@ -1534,7 +1565,7 @@
 
   <main class="container">
 
-    <!-- HOME ESSENZIALE: SOLO LOGO + INSERIMENTO IN LISTA + LOCANDINA DI QUELLA SERATA + SPONSOR/SOCIAL IN BASSO -->
+    <!-- HOME: INSERIMENTO IN LISTA + LOCANDINA DI QUELLA SERATA + SPONSOR/SOCIAL + ACCESSO CLIENTI -->
     <div id="homeView">
       <section class="card">
         <div class="logo-wrap">
@@ -1562,7 +1593,7 @@
           🔒 <strong>Tutela della privacy:</strong> i dati inseriti (Nome, Cognome e Cellulare) vengono salvati in modo riservato e sono visibili esclusivamente all'organizzazione CHAOS per la registrazione in lista e il controllo all'ingresso.
         </div>
 
-        <!-- LOCANDINA DI QUESTA SERATA (SENZA SPOILERARE PROSSIME SERATE) -->
+        <!-- LOCANDINA DI QUESTA SERATA -->
         <div id="tonightPosterCard" class="tonight-poster-box">
           <img id="tonightPosterImg" class="event-poster-img" src="./chaos_logo_2.png" alt="Locandina serata" />
           <div class="event-body">
@@ -1572,7 +1603,7 @@
           </div>
         </div>
 
-        <!-- SPONSOR & SOCIAL IN BASSO -->
+        <!-- SPONSOR & SOCIAL -->
         <div class="sponsor-card">
           <div class="sponsor-badge-row">
             <span class="sponsor-tag">⭐ SPONSOR UFFICIALE ⭐</span>
@@ -1606,6 +1637,19 @@
             </svg>
             <span>ChaosCatania</span>
           </a>
+        </div>
+
+        <!-- ACCESSO DIRETTO CLIENTI A GAME + CHAT BRACCIALI E DRINK CARD -->
+        <div class="client-extras-box">
+          <p class="client-extras-title">In serata con noi</p>
+          <div class="client-extras-grid">
+            <button id="homeOpenGameBtn" type="button" class="btn-client-game">
+              🎮 THE 100's<br><span style="font-size:10.5px; opacity:0.9;">Game &amp; Chat</span>
+            </button>
+            <button id="homeOpenDrinkBtn" type="button" class="btn-client-drink">
+              🍹 Drink Card<br><span style="font-size:10.5px; opacity:0.9;">Punti 1 – 10</span>
+            </button>
+          </div>
         </div>
       </section>
     </div>
@@ -1648,7 +1692,7 @@
       </div>
     </section>
 
-    <!-- SCHERMATA SERATA CONCLUSA (QUANDO IL MASTER CHIUDE THE 100's) -->
+    <!-- SCHERMATA SERATA CONCLUSA -->
     <section id="endedView" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
         <button id="backFromEndedBtn" class="btn-master-toggle">← Home</button>
@@ -1663,7 +1707,7 @@
       </div>
     </section>
 
-    <!-- SECONDA SCHERMATA: THE 100's CHECK-IN GIOCATORE -->
+    <!-- THE 100's CHECK-IN GIOCATORE -->
     <section id="checkinView" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
         <button id="backFromCheckinBtn" class="btn-master-toggle">← Home</button>
@@ -1673,7 +1717,7 @@
         <img class="brand-logo-img" src="./chaos_logo_2.png" alt="CHAOS" />
       </div>
       <h1>THE 100's — EPISODIO ZERO</h1>
-      <p class="subtitle">100 giocatori. 1 bracciale. 4 round per decidere musica, luci e atmosfera. Alla fine gira la Ruota del Master per 5 premi esclusivi.</p>
+      <p class="subtitle">100 giocatori. 1 bracciale. Entra per sbloccare la <strong>Chat della serata</strong>, il voto in pista e la Ruota finale.</p>
 
       <div class="legend-grid">
         <div class="legend-item"><span class="dot" style="background:var(--red)"></span>Rosso: Techno House</div>
@@ -1688,10 +1732,10 @@
       <label for="nickInput">Il tuo Nome / Nickname</label>
       <input id="nickInput" type="text" maxlength="20" placeholder="Es. Alex" />
 
-      <button id="joinBtn" class="btn-primary">ENTRA NEL GAME</button>
+      <button id="joinBtn" class="btn-primary">ENTRA NEL GAME &amp; NELLA CHAT</button>
     </section>
 
-    <!-- SECONDA SCHERMATA: THE 100's GIOCATORE LIVE -->
+    <!-- THE 100's GIOCATORE LIVE + CHAT SERATA -->
     <section id="playerView" class="card hidden">
       <div class="player-header">
         <div id="playerIdentity" class="player-tag">Bracciale #-- • Giocatore</div>
@@ -1780,7 +1824,7 @@
       <div id="stateWaiting" class="radar-box">
         <div class="radar">🎧</div>
         <h2 style="margin:0 0 8px; font-size:20px;">In attesa del Master</h2>
-        <p class="subtitle" style="margin:0;">Resta in pista! Appena il Master apre il voto, i 4 colori si accenderanno qui sul tuo schermo.</p>
+        <p class="subtitle" style="margin:0;">Resta in pista o usa la <strong>Chat</strong> qui sopra! Appena il Master apre il voto, i 4 colori si accenderanno qui sul tuo schermo.</p>
       </div>
 
       <div id="stateVoting" class="hidden">
@@ -2033,7 +2077,7 @@
   </main>
 
   <script>
-    const BUILD_TAG = 'v12_2026_12_06_bracelet_chat';
+    const BUILD_TAG = 'v13_2026_12_06_client_shortcuts';
     const CHAOS_LOGO_SRC = './chaos_logo_2.png';
 
     const GENRES = {
@@ -2089,9 +2133,9 @@
     const STAFF_PIN = '2026';
     const DEFAULT_DB_URL = 'https://iconika-100s-default-rtdb.europe-west1.firebasedatabase.app';
 
-    const STORAGE_KEY = 'chaos_100s_state_v12';
-    const PLAYER_KEY = 'chaos_100s_player_v12';
-    const DRINK_NICK_KEY = 'chaos_drink_card_nick_v12';
+    const STORAGE_KEY = 'chaos_100s_state_v13';
+    const PLAYER_KEY = 'chaos_100s_player_v13';
+    const DRINK_NICK_KEY = 'chaos_drink_card_nick_v13';
     const DB_KEY = 'chaos_100s_db_url';
 
     function isValidStaffPin(enteredPin) {
@@ -3501,6 +3545,22 @@
       pushState();
     }
 
+    // Accesso clienti dalla Home a Game/Chat e Drink Card
+    document.getElementById('homeOpenGameBtn').addEventListener('click', () => {
+      activeScreen = 'game';
+      if (isValidPlayerIdentity(player, gameState.sessionId)) {
+        isChatOpen = true;
+        isVibeOpen = false;
+        isMissionsOpen = false;
+      }
+      renderAll();
+    });
+
+    document.getElementById('homeOpenDrinkBtn').addEventListener('click', () => {
+      activeScreen = 'drink';
+      renderAll();
+    });
+
     // Chat generica eventi
     document.getElementById('toggleChatBtn').addEventListener('click', () => {
       isChatOpen = !isChatOpen;
@@ -3748,6 +3808,7 @@
         redeemed: false
       };
       localStorage.setItem(PLAYER_KEY, JSON.stringify(player));
+      isChatOpen = true;
       await pushState();
     });
 
