@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CHAOS • THE 100's — EPISODIO ZERO</title>
+  <title>CHAOS • Eventi, Liste & THE 100's</title>
   <style>
     :root {
       --bg: #07070c;
@@ -85,6 +85,7 @@
       flex-shrink: 0;
       transform: scale(1.18);
       transform-origin: left center;
+      cursor: pointer;
     }
 
     .badge-ep {
@@ -172,6 +173,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
+      gap: 16px;
     }
 
     .card {
@@ -223,12 +225,48 @@
       -webkit-text-fill-color: transparent;
     }
 
+    .section-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+    }
+
     .subtitle {
       text-align: center;
       color: var(--muted);
       font-size: 13px;
       line-height: 1.45;
       margin: 0 0 18px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin: 0 0 14px;
+    }
+
+    .game-launcher-box {
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(139, 92, 246, 0.22));
+      border: 1.5px solid rgba(244, 114, 182, 0.55);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .game-launcher-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fbcfe8;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
 
     .legend-grid {
@@ -265,7 +303,7 @@
       margin-bottom: 6px;
     }
 
-    input[type="text"], input[type="number"], input[type="password"] {
+    input[type="text"], input[type="number"], input[type="password"], input[type="tel"], select, textarea {
       width: 100%;
       padding: 13px 14px;
       border-radius: 14px;
@@ -277,7 +315,13 @@
       outline: none;
     }
 
-    input:focus {
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
       border-color: var(--pink);
       box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
     }
@@ -320,6 +364,135 @@
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    .privacy-note {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+
+    .list-success-banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      color: #d1fae5;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .events-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .event-card {
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .event-poster-img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      display: block;
+      background: #0b0b12;
+    }
+
+    .event-body {
+      padding: 14px;
+    }
+
+    .event-date-pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f9a8d4;
+      background: rgba(236, 72, 153, 0.16);
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .event-title {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .event-caption {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      white-space: pre-line;
+    }
+
+    .guest-entry-card {
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .guest-entry-card.checked {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .guest-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .guest-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .guest-sub {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .btn-mini-check {
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .guest-entry-card.checked .btn-mini-check {
+      background: #10b981;
+      border-color: #6ee7b7;
+      color: #052e16;
     }
 
     .sponsor-card {
@@ -1138,8 +1311,8 @@
 
   <header class="topbar">
     <div class="brand-left">
-      <img class="header-brand-logo" src="./chaos_logo_2.png" alt="CHAOS" />
-      <span class="badge-ep">THE 100's • EP. ZERO</span>
+      <img id="homeBrandBtn" class="header-brand-logo" src="./chaos_logo_2.png" alt="CHAOS" title="Torna alla Home" />
+      <span class="badge-ep">CHAOS • LISTE &amp; THE 100's</span>
     </div>
     <div class="top-actions">
       <div id="liveIndicator" class="live-pill" title="Stato sincronizzazione">
@@ -1152,14 +1325,52 @@
 
   <main class="container">
 
-    <section id="endedView" class="card hidden">
-      <div class="logo-wrap">
-        <img class="brand-logo-img" src="./chaos_logo_2.png" alt="CHAOS" />
-      </div>
-      <div class="ended-box">
-        <div style="font-size:38px; margin-bottom:10px;">✨</div>
-        <h2 style="margin:0 0 8px; font-size:22px;">Serata Conclusa</h2>
-        <p class="subtitle" style="margin:0;">THE 100's — EPISODIO ZERO è terminato. Grazie per aver giocato con CHAOS!</p>
+    <!-- FACCIATA HOME: LOGO + ACCESSO THE 100's + METTITI IN LISTA + CALENDARIO EVENTI -->
+    <div id="homeView">
+      <section class="card">
+        <div class="logo-wrap">
+          <img class="brand-logo-img" src="./chaos_logo_2.png" alt="CHAOS" />
+        </div>
+        <h1>CHAOS</h1>
+        <p class="subtitle">Mettiti in lista per la prossima serata, scopri gli appuntamenti con le locandine oppure entra direttamente in <strong>THE 100's</strong>.</p>
+
+        <div class="game-launcher-box">
+          <div class="game-launcher-badge">🎮 SEZIONE GIOCO LIVE</div>
+          <h2 style="margin:0 0 6px; font-size:18px; font-weight:900;">THE 100's — EPISODIO ZERO</h2>
+          <p class="section-sub" style="margin-bottom:12px;">Check-in bracciale 1–100, voto musicale in 4 round, Vibe, 10 Missioni e Ruota del Master.</p>
+          <button id="openThe100sBtn" class="btn-primary">ENTRA IN THE 100's</button>
+        </div>
+
+        <h2 class="section-title">📋 Mettiti in Lista</h2>
+        <p class="section-sub">Compila i tuoi dati per inserire il tuo nominativo nella lista della serata.</p>
+
+        <label for="listEventSelect">Serata / Evento</label>
+        <select id="listEventSelect">
+          <option value="Prossima serata CHAOS">Prossima serata CHAOS</option>
+        </select>
+
+        <label for="listFirstName">Nome</label>
+        <input id="listFirstName" type="text" maxlength="40" placeholder="Es. Marco" />
+
+        <label for="listLastName">Cognome</label>
+        <input id="listLastName" type="text" maxlength="40" placeholder="Es. Rossi" />
+
+        <label for="listPhone">Cellulare</label>
+        <input id="listPhone" type="tel" maxlength="25" placeholder="Es. +39 333 1234567" />
+
+        <button id="submitListBtn" class="btn-primary">CONFERMA INSERIMENTO IN LISTA</button>
+
+        <div id="listConfirmationBox" class="list-success-banner hidden"></div>
+
+        <div class="privacy-note">
+          🔒 <strong>Tutela della privacy:</strong> i dati inseriti (Nome, Cognome e Cellulare) vengono salvati in modo riservato e sono visibili esclusivamente all'organizzazione CHAOS per la registrazione in lista e il controllo all'ingresso. Nessun altro cliente può visualizzare l'elenco degli iscritti.
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:16px;">
+        <h2 class="section-title">📅 Calendario Eventi</h2>
+        <p class="section-sub">Tutti gli appuntamenti CHAOS con locandine e didascalie.</p>
+        <div id="eventsFeedList" class="events-stack"></div>
 
         <div class="sponsor-card">
           <div class="sponsor-badge-row">
@@ -1169,8 +1380,8 @@
             <img class="sponsor-logo-img" src="./divae-logo.jpg" alt="DIVAE Jewelry Store" />
             <div class="sponsor-copy">
               <div class="sponsor-title">DIVAE Jewelry Store</div>
-              <div class="sponsor-promo">Accedi allo store e inserisci il codice <span class="promo-code-pill">CHAOS10</span> per il <strong>10% di sconto</strong>.</div>
-              <span class="sponsor-cta">Vai sul sito con CHAOS10 →</span>
+              <div class="sponsor-promo">Accedi allo store e usa il codice <span class="promo-code-pill">CHAOS10</span> per ottenere il <strong>10% di sconto</strong>.</div>
+              <span class="sponsor-cta">Clicca qui e usa CHAOS10 →</span>
             </div>
           </a>
         </div>
@@ -1195,10 +1406,30 @@
             <span>ChaosCatania</span>
           </a>
         </div>
+      </section>
+    </div>
+
+    <!-- SCHERMATA SERATA CONCLUSA (QUANDO IL MASTER CHIUDE THE 100's) -->
+    <section id="endedView" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <button id="backFromEndedBtn" class="btn-master-toggle">← Home Liste &amp; Eventi</button>
+      </div>
+      <div class="logo-wrap">
+        <img class="brand-logo-img" src="./chaos_logo_2.png" alt="CHAOS" />
+      </div>
+      <div class="ended-box">
+        <div style="font-size:38px; margin-bottom:10px;">✨</div>
+        <h2 style="margin:0 0 8px; font-size:22px;">Serata Conclusa</h2>
+        <p class="subtitle" style="margin:0;">THE 100's — EPISODIO ZERO è terminato. Grazie per aver giocato con CHAOS!</p>
       </div>
     </section>
 
-    <section id="checkinView" class="card">
+    <!-- SCHERMATA THE 100's: CHECK-IN GIOCATORE -->
+    <section id="checkinView" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <button id="backFromCheckinBtn" class="btn-master-toggle">← Home Liste &amp; Eventi</button>
+        <span class="badge-ep">THE 100's • EP. ZERO</span>
+      </div>
       <div class="logo-wrap">
         <img class="brand-logo-img" src="./chaos_logo_2.png" alt="CHAOS" />
       </div>
@@ -1219,26 +1450,14 @@
       <input id="nickInput" type="text" maxlength="20" placeholder="Es. Alex" />
 
       <button id="joinBtn" class="btn-primary">ENTRA NEL GAME</button>
-
-      <div class="sponsor-card">
-        <div class="sponsor-badge-row">
-          <span class="sponsor-tag">⭐ SPONSOR UFFICIALE ⭐</span>
-        </div>
-        <a class="sponsor-link" href="https://divaejewelrystore.it/" target="_blank" rel="noopener noreferrer">
-          <img class="sponsor-logo-img" src="./divae-logo.jpg" alt="DIVAE Jewelry Store" />
-          <div class="sponsor-copy">
-            <div class="sponsor-title">DIVAE Jewelry Store</div>
-            <div class="sponsor-promo">Accedi allo store e usa il codice <span class="promo-code-pill">CHAOS10</span> per ottenere il <strong>10% di sconto</strong>.</div>
-            <span class="sponsor-cta">Clicca qui e usa CHAOS10 →</span>
-          </div>
-        </a>
-      </div>
     </section>
 
+    <!-- SCHERMATA THE 100's: GIOCATORE LIVE -->
     <section id="playerView" class="card hidden">
       <div class="player-header">
         <div id="playerIdentity" class="player-tag">Bracciale #-- • Giocatore</div>
         <div class="player-header-right">
+          <button id="backFromGameBtn" class="btn-master-toggle">Home</button>
           <button id="toggleVibeBtn" class="btn-vibe-pill">
             <span id="vibeDot" class="vibe-badge-dot hidden"></span>
             <span>💌 Vibe</span>
@@ -1375,9 +1594,10 @@
       </div>
     </section>
 
+    <!-- PIN MASTER -->
     <section id="masterPinView" class="card hidden">
       <h2 style="margin:0 0 6px; text-align:center;">Accesso Regia Master</h2>
-      <p class="subtitle">Inserisci il PIN per controllare i 4 round, i verdetti e il QR Code.</p>
+      <p class="subtitle">Inserisci il PIN per gestire liste, eventi/locandine, round e QR Code.</p>
       <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Inserisci il PIN Master" />
       <div class="btn-row">
         <button id="cancelPinBtn" class="btn-secondary">Annulla</button>
@@ -1385,17 +1605,60 @@
       </div>
     </section>
 
+    <!-- REGIA MASTER -->
     <section id="masterView" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
         <h2 style="margin:0; font-size:19px;">Regia Master</h2>
-        <button id="backToPlayerBtn" class="btn-master-toggle">Vista Giocatore</button>
+        <div style="display:flex; gap:6px;">
+          <button id="backToHomeFromMasterBtn" class="btn-master-toggle">Home</button>
+          <button id="backToPlayerBtn" class="btn-master-toggle">Vista Game</button>
+        </div>
       </div>
 
       <div id="masterStatusBanner" class="status-banner">Stato: In attesa • Round 1</div>
       <div id="syncDiagText" style="font-size:11px; color:#94a3b8; text-align:center; margin-bottom:10px;">Stato cloud in attesa di verifica...</div>
 
+      <!-- SEZIONE PRIVATA ORGANIZZATORE: LISTA ISCRITTI -->
       <div class="master-section" style="border-top:none; padding-top:0; margin-top:0;">
-        <h3>1. Gestione Round & Voto</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+          <h3 style="margin:0;">Lista Iscritti (Privata Organizzatore)</h3>
+          <span id="guestCountBadge" class="mission-progress-pill">0 iscritti</span>
+        </div>
+        <div class="btn-row">
+          <button id="copyGuestListBtn" class="btn-secondary">Copia Elenco</button>
+          <button id="clearGuestListBtn" class="btn-secondary" style="color:#fca5a5;">Svuota Lista</button>
+        </div>
+        <div id="masterGuestList" class="log-box" style="max-height:240px;">
+          <div class="log-row"><span style="color:var(--muted);">Nessun iscritto in lista al momento</span></div>
+        </div>
+      </div>
+
+      <!-- AGGIUNGI FOTO / LOCANDINA E DIDASCALIE AGLI EVENTI -->
+      <div class="master-section">
+        <h3>Aggiungi Evento, Locandina &amp; Didascalia</h3>
+        <label for="evTitleInput">Titolo serata</label>
+        <input id="evTitleInput" type="text" maxlength="80" placeholder="Es. CHAOS • Saturday Night" />
+
+        <label for="evDateInput">Data e orario</label>
+        <input id="evDateInput" type="text" maxlength="60" placeholder="Es. Sabato 12 Dicembre • Ore 23:30" />
+
+        <label for="evCaptionInput">Didascalia evento</label>
+        <textarea id="evCaptionInput" maxlength="500" placeholder="Scrivi qui la didascalia della serata, info liste, ospiti o dress code..."></textarea>
+
+        <label for="evPosterFileInput">Carica Locandina / Foto dal dispositivo</label>
+        <input id="evPosterFileInput" type="file" accept="image/*" style="margin-bottom:8px; font-size:12px;" />
+
+        <label for="evPosterUrlInput">Oppure incolla link diretto immagine locandina</label>
+        <input id="evPosterUrlInput" type="text" placeholder="Es. ./locandina-sabato.jpg o https://..." />
+
+        <button id="addEventBtn" class="btn-primary" style="margin-bottom:12px;">PUBBLICA EVENTO IN CALENDARIO</button>
+
+        <div id="masterEventsList"></div>
+      </div>
+
+      <!-- CONTROLLI GAME THE 100's -->
+      <div class="master-section">
+        <h3>1. Gestione Round &amp; Voto (THE 100's)</h3>
         <div class="round-selector" id="roundSelector">
           <button class="r-btn active" data-r="1">Round 1</button>
           <button class="r-btn" data-r="2">Round 2</button>
@@ -1479,7 +1742,7 @@
   </main>
 
   <script>
-    const BUILD_TAG = 'v6_2026_12_03_chaos_logo2_xl';
+    const BUILD_TAG = 'v7_2026_12_06_home_lists_events';
     const CHAOS_LOGO_SRC = './chaos_logo_2.png';
 
     const GENRES = {
@@ -1519,12 +1782,22 @@
       { id: 'selfie_staff', label: "Fai una foto selfie insieme ad un membro dell'animazione" }
     ];
 
+    const DEFAULT_EVENTS = [
+      {
+        id: 'ev_default_1',
+        title: "CHAOS • THE 100's — EPISODIO ZERO",
+        dateLabel: 'Prossima serata CHAOS',
+        caption: 'Mettiti in lista qui sopra e preparati alla serata: 4 round di voto musicale, Vibe in pista, 10 missioni e Ruota del Master.',
+        poster: './chaos_logo_2.png'
+      }
+    ];
+
     const MASTER_PIN = '1000';
     const STAFF_PIN = '2026';
     const DEFAULT_DB_URL = 'https://iconika-100s-default-rtdb.europe-west1.firebasedatabase.app';
 
-    const STORAGE_KEY = 'chaos_100s_state_v6';
-    const PLAYER_KEY = 'chaos_100s_player_v6';
+    const STORAGE_KEY = 'chaos_100s_state_v7';
+    const PLAYER_KEY = 'chaos_100s_player_v7';
     const DB_KEY = 'chaos_100s_db_url';
 
     function isValidStaffPin(enteredPin) {
@@ -1563,6 +1836,8 @@
       prizesClaimed: [false, false, false, false, false],
       winners: [],
       missionWinner: null,
+      guestList: [],
+      events: DEFAULT_EVENTS.slice(),
       updatedAt: Date.now()
     };
 
@@ -1577,8 +1852,7 @@
     }
 
     let cloudErrorMsg = '';
-    let isMasterOpen = false;
-    let isPinModalOpen = false;
+    let activeScreen = 'home'; // 'home' | 'game' | 'master' | 'pin'
     let isVibeOpen = false;
     let isMissionsOpen = false;
     let vibeRadarEnabled = true;
@@ -1591,11 +1865,22 @@
     let lastAnnouncedVoteKey = '';
     let lastAnnouncedDuration = 0;
     let lastAnnouncedVerdictKey = '';
+    let uploadedPosterDataUrl = '';
 
     function triggerVibrate(pattern) {
       if (navigator.vibrate) {
         try { navigator.vibrate(pattern); } catch (e) {}
       }
+    }
+
+    function getEventsList() {
+      return Array.isArray(gameState.events) && gameState.events.length > 0
+        ? gameState.events
+        : DEFAULT_EVENTS;
+    }
+
+    function getGuestList() {
+      return Array.isArray(gameState.guestList) ? gameState.guestList : [];
     }
 
     function getSessionActivePlayers() {
@@ -1664,6 +1949,7 @@
           endTime: gameState.endTime,
           duration: gameState.duration,
           verdictColor: gameState.verdictColor,
+          events: getEventsList(),
           updatedAt: gameState.updatedAt
         };
 
@@ -1675,6 +1961,7 @@
           prizesClaimed: gameState.prizesClaimed || [false, false, false, false, false],
           winners: gameState.winners || [],
           missionWinner: gameState.missionWinner || null,
+          guestList: getGuestList(),
           updatedAt: gameState.updatedAt
         };
 
@@ -1725,7 +2012,14 @@
 
           if (pubData && pubData.phase) {
             cloudErrorMsg = '';
-            gameState = Object.assign({}, gameState, pubData, privData || {});
+            const merged = Object.assign({}, gameState, pubData, privData || {});
+            if (!Array.isArray(merged.events) || merged.events.length === 0) {
+              merged.events = DEFAULT_EVENTS.slice();
+            }
+            if (!Array.isArray(merged.guestList)) {
+              merged.guestList = [];
+            }
+            gameState = merged;
             if (!gameState.sessionId) gameState.sessionId = createSessionId();
             gameState.activePlayers = getSessionActivePlayers();
             localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
@@ -1747,6 +2041,41 @@
           renderAll();
         }
       }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderHomeSections() {
+      const events = getEventsList();
+      const selectEl = document.getElementById('listEventSelect');
+      const prevVal = selectEl.value;
+      selectEl.innerHTML = events.map(ev =>
+        `<option value="${escapeHtml(ev.title)}">${escapeHtml(ev.title)} (${escapeHtml(ev.dateLabel || '')})</option>`
+      ).join('');
+      if (prevVal && events.some(e => e.title === prevVal)) {
+        selectEl.value = prevVal;
+      }
+
+      const feedEl = document.getElementById('eventsFeedList');
+      feedEl.innerHTML = events.map(ev => {
+        const posterSrc = ev.poster && ev.poster.trim() ? ev.poster.trim() : CHAOS_LOGO_SRC;
+        return `
+          <article class="event-card">
+            <img class="event-poster-img" src="${escapeHtml(posterSrc)}" alt="${escapeHtml(ev.title)}" />
+            <div class="event-body">
+              ${ev.dateLabel ? `<span class="event-date-pill">${escapeHtml(ev.dateLabel)}</span>` : ''}
+              <h3 class="event-title">${escapeHtml(ev.title)}</h3>
+              <p class="event-caption">${escapeHtml(ev.caption)}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     function getPlayerMissionProgress() {
@@ -2185,30 +2514,39 @@
       }
 
       clearCrowdLightClasses();
+      renderHomeSections();
 
+      const homeView = document.getElementById('homeView');
       const endedView = document.getElementById('endedView');
       const checkinView = document.getElementById('checkinView');
       const playerView = document.getElementById('playerView');
       const masterPinView = document.getElementById('masterPinView');
       const masterView = document.getElementById('masterView');
 
+      homeView.classList.add('hidden');
       endedView.classList.add('hidden');
       checkinView.classList.add('hidden');
       playerView.classList.add('hidden');
       masterPinView.classList.add('hidden');
       masterView.classList.add('hidden');
 
-      if (isMasterOpen) {
+      if (activeScreen === 'master') {
         masterView.classList.remove('hidden');
         renderMaster();
         return;
       }
 
-      if (isPinModalOpen) {
+      if (activeScreen === 'pin') {
         masterPinView.classList.remove('hidden');
         return;
       }
 
+      if (activeScreen === 'home') {
+        homeView.classList.remove('hidden');
+        return;
+      }
+
+      // activeScreen === 'game'
       if (gameState.phase === 'ended') {
         endedView.classList.remove('hidden');
         return;
@@ -2331,6 +2669,53 @@
         }
       }
 
+      // Render Lista Iscritti (privata Master)
+      const guests = getGuestList();
+      document.getElementById('guestCountBadge').textContent = `${guests.length} ${guests.length === 1 ? 'iscritto' : 'iscritti'}`;
+      const guestBox = document.getElementById('masterGuestList');
+      if (guests.length === 0) {
+        guestBox.innerHTML = '<div class="log-row"><span style="color:var(--muted);">Nessun iscritto in lista al momento</span></div>';
+      } else {
+        guestBox.innerHTML = guests.slice().reverse().map(g => `
+          <div class="guest-entry-card ${g.checked ? 'checked' : ''}">
+            <div class="guest-meta">
+              <div class="guest-name">${escapeHtml(g.firstName)} ${escapeHtml(g.lastName)}</div>
+              <div class="guest-sub">📞 ${escapeHtml(g.phone)} • ${escapeHtml(g.eventTitle || '')}</div>
+            </div>
+            <button type="button" class="btn-mini-check" data-gid="${escapeHtml(g.id)}">${g.checked ? 'Segnato ✓' : 'Segna'}</button>
+          </div>
+        `).join('');
+
+        guestBox.querySelectorAll('.btn-mini-check').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const gid = btn.dataset.gid;
+            gameState.guestList = getGuestList().map(item =>
+              item.id === gid ? Object.assign({}, item, { checked: !item.checked }) : item
+            );
+            await pushState();
+          });
+        });
+      }
+
+      // Render gestione eventi in Master
+      const evs = getEventsList();
+      const masterEvBox = document.getElementById('masterEventsList');
+      masterEvBox.innerHTML = evs.map(ev => `
+        <div class="prize-chip">
+          <span><strong>${escapeHtml(ev.title)}</strong> (${escapeHtml(ev.dateLabel || '')})</span>
+          <button type="button" class="btn-mini-check" style="background:rgba(239,68,68,0.2); border-color:rgba(239,68,68,0.5); color:#fecaca;" data-evid="${escapeHtml(ev.id)}">Elimina</button>
+        </div>
+      `).join('');
+
+      masterEvBox.querySelectorAll('[data-evid]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const idToDel = btn.dataset.evid;
+          const remaining = getEventsList().filter(e => e.id !== idToDel);
+          gameState.events = remaining.length > 0 ? remaining : DEFAULT_EVENTS.slice();
+          await pushState();
+        });
+      });
+
       document.querySelectorAll('.r-btn').forEach(b => {
         b.classList.toggle('active', Number(b.dataset.r) === gameState.round);
       });
@@ -2417,7 +2802,7 @@
       }
     }, 250);
 
-    setInterval(pullState, 1000);
+    setInterval(pullState, 1500);
 
     function closeAndDeclareVerdict() {
       const v = gameState.votes || { red: 0, blue: 0, green: 0, yellow: 0 };
@@ -2433,6 +2818,153 @@
       gameState.verdictColor = winner;
       pushState();
     }
+
+    // Navigazione Home <-> THE 100's
+    document.getElementById('openThe100sBtn').addEventListener('click', () => {
+      activeScreen = 'game';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('homeBrandBtn').addEventListener('click', () => {
+      activeScreen = 'home';
+      renderAll();
+    });
+
+    document.getElementById('backFromCheckinBtn').addEventListener('click', () => {
+      activeScreen = 'home';
+      renderAll();
+    });
+
+    document.getElementById('backFromGameBtn').addEventListener('click', () => {
+      activeScreen = 'home';
+      renderAll();
+    });
+
+    document.getElementById('backFromEndedBtn').addEventListener('click', () => {
+      activeScreen = 'home';
+      renderAll();
+    });
+
+    document.getElementById('backToHomeFromMasterBtn').addEventListener('click', () => {
+      activeScreen = 'home';
+      renderAll();
+    });
+
+    // Inserimento in lista dal cliente
+    document.getElementById('submitListBtn').addEventListener('click', async () => {
+      const firstName = document.getElementById('listFirstName').value.trim();
+      const lastName = document.getElementById('listLastName').value.trim();
+      const phone = document.getElementById('listPhone').value.trim();
+      const eventTitle = document.getElementById('listEventSelect').value;
+
+      if (!firstName || !lastName || !phone) {
+        alert('Compila Nome, Cognome e numero di Cellulare per metterti in lista.');
+        return;
+      }
+
+      await pullState();
+
+      const list = getGuestList();
+      list.push({
+        id: 'guest_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        firstName,
+        lastName,
+        phone,
+        eventTitle,
+        checked: false,
+        createdAt: Date.now()
+      });
+      gameState.guestList = list;
+      await pushState();
+
+      document.getElementById('listFirstName').value = '';
+      document.getElementById('listLastName').value = '';
+      document.getElementById('listPhone').value = '';
+
+      const confirmBox = document.getElementById('listConfirmationBox');
+      confirmBox.textContent = `✅ Perfetto ${firstName} ${lastName}, sei stato inserito in lista per "${eventTitle}". I tuoi dati restano privati per l'organizzazione.`;
+      confirmBox.classList.remove('hidden');
+      triggerVibrate(40);
+    });
+
+    // Caricamento locandina da file in Regia Master
+    document.getElementById('evPosterFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      uploadedPosterDataUrl = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          uploadedPosterDataUrl = c.toDataURL('image/jpeg', 0.82);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('addEventBtn').addEventListener('click', async () => {
+      const title = document.getElementById('evTitleInput').value.trim();
+      const dateLabel = document.getElementById('evDateInput').value.trim();
+      const caption = document.getElementById('evCaptionInput').value.trim();
+      const urlVal = document.getElementById('evPosterUrlInput').value.trim();
+
+      if (!title || !caption) {
+        alert('Inserisci almeno il titolo e la didascalia dell\'evento.');
+        return;
+      }
+
+      const poster = uploadedPosterDataUrl || urlVal || CHAOS_LOGO_SRC;
+      const currentEvents = getEventsList().filter(e => e.id !== 'ev_default_1');
+      currentEvents.unshift({
+        id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        title,
+        dateLabel: dateLabel || 'Prossimo appuntamento CHAOS',
+        caption,
+        poster
+      });
+      gameState.events = currentEvents;
+      await pushState();
+
+      document.getElementById('evTitleInput').value = '';
+      document.getElementById('evDateInput').value = '';
+      document.getElementById('evCaptionInput').value = '';
+      document.getElementById('evPosterUrlInput').value = '';
+      document.getElementById('evPosterFileInput').value = '';
+      uploadedPosterDataUrl = '';
+      alert('Evento pubblicato nel Calendario Eventi!');
+    });
+
+    document.getElementById('copyGuestListBtn').addEventListener('click', async () => {
+      const guests = getGuestList();
+      if (guests.length === 0) {
+        alert('La lista è vuota.');
+        return;
+      }
+      const text = guests.map((g, idx) =>
+        `${idx + 1}. ${g.firstName} ${g.lastName} - ${g.phone} (${g.eventTitle || ''})${g.checked ? ' [SEGNATO]' : ''}`
+      ).join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('Lista copiata negli appunti!');
+      } catch (e) {
+        alert(text);
+      }
+    });
+
+    document.getElementById('clearGuestListBtn').addEventListener('click', async () => {
+      if (!confirm('Vuoi svuotare tutta la lista iscritti?')) return;
+      gameState.guestList = [];
+      await pushState();
+    });
 
     document.getElementById('joinBtn').addEventListener('click', async () => {
       const b = parseInt(document.getElementById('braceletInput').value, 10);
@@ -2577,12 +3109,11 @@
     });
 
     document.getElementById('toggleMasterBtn').addEventListener('click', () => {
-      if (isMasterOpen) {
-        isMasterOpen = false;
-        isPinModalOpen = false;
+      if (activeScreen === 'master' || activeScreen === 'pin') {
+        activeScreen = 'home';
         renderAll();
       } else {
-        isPinModalOpen = true;
+        activeScreen = 'pin';
         renderAll();
         const pinEl = document.getElementById('pinInput');
         pinEl.value = '';
@@ -2591,14 +3122,13 @@
     });
 
     document.getElementById('cancelPinBtn').addEventListener('click', () => {
-      isPinModalOpen = false;
+      activeScreen = 'home';
       renderAll();
     });
 
     document.getElementById('confirmPinBtn').addEventListener('click', () => {
       if (document.getElementById('pinInput').value.trim() === MASTER_PIN) {
-        isPinModalOpen = false;
-        isMasterOpen = true;
+        activeScreen = 'master';
         renderAll();
       } else {
         alert('PIN non valido.');
@@ -2606,8 +3136,7 @@
     });
 
     document.getElementById('backToPlayerBtn').addEventListener('click', () => {
-      isMasterOpen = false;
-      isPinModalOpen = false;
+      activeScreen = 'game';
       renderAll();
     });
 
@@ -2671,7 +3200,7 @@
 
     document.getElementById('resetAllBtn').addEventListener('click', async () => {
       if (!confirm('Vuoi resettare tutti i round, i voti, le missioni e i premi della serata?')) return;
-      gameState = {
+      gameState = Object.assign({}, gameState, {
         sessionId: createSessionId(),
         phase: 'waiting',
         round: 1,
@@ -2686,7 +3215,7 @@
         winners: [],
         missionWinner: null,
         updatedAt: Date.now()
-      };
+      });
       clearStoredPlayer();
       dismissedPingIds.clear();
       lastVibratedPingId = '';
@@ -2707,8 +3236,7 @@
       dismissedPingIds.clear();
       lastVibratedPingId = '';
       await pushState();
-      isMasterOpen = false;
-      isPinModalOpen = false;
+      activeScreen = 'game';
       renderAll();
     });
 
@@ -2760,4 +3288,4 @@
     renderAll();
   </script>
 </body>
-  </html>
+          </html>
