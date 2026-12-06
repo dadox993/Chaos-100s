@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CHAOS • Eventi, Liste, Drink Card & THE 100's</title>
+  <title>CHAOS • Lista & Serata</title>
   <style>
     :root {
       --bg: #07070c;
@@ -191,18 +191,18 @@
       justify-content: center;
       align-items: center;
       width: 100%;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       position: relative;
       z-index: 2;
       overflow: hidden;
     }
 
     .brand-logo-img {
-      width: 245px;
-      height: 245px;
+      width: 235px;
+      height: 235px;
       object-fit: contain;
       display: block;
-      margin: -18px auto;
+      margin: -16px auto;
       filter: drop-shadow(0 8px 22px rgba(236, 72, 153, 0.35));
     }
 
@@ -247,90 +247,56 @@
       margin: 0 0 14px;
     }
 
-    /* CARD SERATA IMMINENTE CON BADGE ANIMATO */
-    .imminent-hero-card {
-      padding: 16px;
+    .tonight-poster-box {
+      margin-top: 20px;
       border-radius: 18px;
-      background: linear-gradient(145deg, rgba(236, 72, 153, 0.22), rgba(139, 92, 246, 0.18), rgba(12, 12, 20, 0.96));
-      border: 1.5px solid rgba(244, 114, 182, 0.65);
-      box-shadow: 0 12px 30px rgba(236, 72, 153, 0.18);
-      margin-bottom: 20px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(236, 72, 153, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
 
-    .imminent-tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: #09090f;
-      background: linear-gradient(90deg, #f9a8d4, #fde047);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      animation: badgeGlow 1.8s ease-in-out infinite;
-    }
-
-    @keyframes badgeGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 168, 212, 0.55); transform: scale(1); }
-      50% { box-shadow: 0 0 14px 3px rgba(249, 168, 212, 0.35); transform: scale(1.03); }
-    }
-
-    .imminent-name {
-      font-size: 17px;
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.25;
-    }
-
-    .imminent-date {
-      font-size: 12.5px;
-      color: #f9a8d4;
-      margin-top: 4px;
-      font-weight: 700;
-    }
-
-    .btn-quick-list {
-      margin-top: 12px;
+    .event-poster-img {
       width: 100%;
-      padding: 12px 14px;
-      border: none;
-      border-radius: 14px;
-      font-size: 13.5px;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      color: #fff;
-      background: linear-gradient(135deg, var(--pink), var(--purple));
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.32);
+      max-height: 460px;
+      object-fit: cover;
+      display: block;
+      background: #0b0b12;
     }
 
-    .btn-quick-list:active { transform: scale(0.98); }
-
-    /* BOX THE 100's IN SECONDA POSIZIONE (SOTTO EVENTI & DRINK CARD) */
-    .game-launcher-box {
-      padding: 16px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(139, 92, 246, 0.2));
-      border: 1.5px solid rgba(244, 114, 182, 0.45);
-      text-align: center;
-      margin-top: 18px;
+    .event-body {
+      padding: 15px;
     }
 
-    .game-launcher-badge {
+    .event-date-pill {
       display: inline-block;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 900;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #fbcfe8;
-      background: rgba(0, 0, 0, 0.35);
-      padding: 4px 10px;
+      color: #f9a8d4;
+      background: rgba(236, 72, 153, 0.16);
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    /* DRINK CARD STYLES */
+    .event-title {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .event-caption {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.48;
+      color: #cbd5e1;
+      white-space: pre-line;
+    }
+
     .drink-card-shell {
       padding: 16px;
       border-radius: 18px;
@@ -568,102 +534,6 @@
       line-height: 1.45;
     }
 
-    .events-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .event-card {
-      border-radius: 20px;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-    }
-
-    .event-card.imminent {
-      border-color: rgba(236, 72, 153, 0.55);
-      box-shadow: 0 0 22px rgba(236, 72, 153, 0.16);
-    }
-
-    .event-poster-img {
-      width: 100%;
-      max-height: 460px;
-      object-fit: cover;
-      display: block;
-      background: #0b0b12;
-    }
-
-    .event-body {
-      padding: 16px;
-    }
-
-    .event-badges-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .event-date-pill {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #f9a8d4;
-      background: rgba(236, 72, 153, 0.16);
-      border: 1px solid rgba(236, 72, 153, 0.4);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .event-next-pill {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #052e16;
-      background: #6ee7b7;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .event-title {
-      margin: 0 0 6px;
-      font-size: 17px;
-      font-weight: 900;
-      color: #fff;
-    }
-
-    .event-caption {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: #cbd5e1;
-      white-space: pre-line;
-    }
-
-    .event-poster-list-btn {
-      margin-top: 12px;
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(236, 72, 153, 0.55);
-      background: rgba(236, 72, 153, 0.18);
-      color: #fbcfe8;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .poster-inline-form {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
     .guest-entry-card {
       padding: 11px 12px;
       border-radius: 13px;
@@ -740,7 +610,7 @@
     }
 
     .sponsor-card {
-      margin-top: 18px;
+      margin-top: 20px;
       padding: 14px;
       border-radius: 18px;
       background: linear-gradient(155deg, rgba(16, 56, 50, 0.72), rgba(14, 15, 25, 0.96));
@@ -875,27 +745,28 @@
       color: #ddd6fe;
     }
 
-    .btn-vibe-pill {
+    .btn-vibe-pill, .btn-missions-pill, .btn-chat-pill {
       position: relative;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       padding: 6px 11px;
       border-radius: 999px;
-      border: 1.5px solid #f472b6;
-      background: linear-gradient(135deg, rgba(236, 72, 153, 0.28), rgba(139, 92, 246, 0.28));
-      color: #ffffff;
       font-size: 11.5px;
       font-weight: 900;
       letter-spacing: 0.03em;
       cursor: pointer;
-      box-shadow: 0 0 14px rgba(236, 72, 153, 0.45);
       transition: transform 0.15s, box-shadow 0.2s;
     }
 
-    .btn-vibe-pill:active {
-      transform: scale(0.95);
+    .btn-vibe-pill {
+      border: 1.5px solid #f472b6;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.28), rgba(139, 92, 246, 0.28));
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(236, 72, 153, 0.45);
     }
+
+    .btn-vibe-pill:active { transform: scale(0.95); }
 
     .btn-vibe-pill.active {
       background: linear-gradient(135deg, var(--pink), var(--purple));
@@ -904,32 +775,35 @@
     }
 
     .btn-missions-pill {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 11px;
-      border-radius: 999px;
       border: 1.5px solid #facc15;
       background: linear-gradient(135deg, rgba(234, 179, 8, 0.26), rgba(236, 72, 153, 0.22));
       color: #fef08a;
-      font-size: 11.5px;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      cursor: pointer;
       box-shadow: 0 0 14px rgba(234, 179, 8, 0.35);
-      transition: transform 0.15s, box-shadow 0.2s;
     }
 
-    .btn-missions-pill:active {
-      transform: scale(0.95);
-    }
+    .btn-missions-pill:active { transform: scale(0.95); }
 
     .btn-missions-pill.active {
       background: linear-gradient(135deg, #eab308, #d97706);
       border-color: #ffffff;
       color: #09090f;
       box-shadow: 0 0 18px rgba(234, 179, 8, 0.7);
+    }
+
+    .btn-chat-pill {
+      border: 1.5px solid #38bdf8;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(139, 92, 246, 0.25));
+      color: #e0f2fe;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-chat-pill:active { transform: scale(0.95); }
+
+    .btn-chat-pill.active {
+      background: linear-gradient(135deg, #0284c7, var(--purple));
+      border-color: #ffffff;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.7);
     }
 
     .vibe-badge-dot {
@@ -1000,6 +874,96 @@
       background: linear-gradient(180deg, rgba(32, 16, 44, 0.96), rgba(13, 11, 22, 0.98));
       border: 2px solid #f472b6;
       box-shadow: 0 0 26px rgba(236, 72, 153, 0.32), inset 0 0 16px rgba(139, 92, 246, 0.16);
+    }
+
+    .chat-panel {
+      margin-bottom: 16px;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(14, 30, 48, 0.96), rgba(11, 13, 24, 0.98));
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
+    }
+
+    .chat-feed {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 10px;
+    }
+
+    .chat-bubble {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .chat-bubble.mine {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .chat-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+
+    .chat-sender {
+      font-weight: 900;
+      color: #7dd3fc;
+    }
+
+    .chat-bubble.mine .chat-sender {
+      color: #f9a8d4;
+    }
+
+    .chat-time {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .chat-text {
+      font-size: 13px;
+      line-height: 1.4;
+      color: #f8fafc;
+      word-break: break-word;
+    }
+
+    .chat-compose-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chat-compose-row input {
+      margin-bottom: 0;
+      flex: 1;
+      padding: 11px 12px;
+      font-size: 14px;
+    }
+
+    .btn-chat-send {
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: none;
+      background: linear-gradient(135deg, #0284c7, var(--purple));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .missions-panel {
@@ -1504,6 +1468,7 @@
       border-bottom: 1px solid rgba(255,255,255,0.06);
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
     }
 
@@ -1555,8 +1520,8 @@
 
   <header class="topbar">
     <div class="brand-left">
-      <img id="homeBrandBtn" class="header-brand-logo" src="./chaos_logo_2.png" alt="CHAOS" title="Torna alla Home" />
-      <span class="badge-ep">CHAOS • LISTE &amp; EVENTI</span>
+      <img id="homeBrandBtn" class="header-brand-logo" src="./chaos_logo_2.png" alt="CHAOS" title="Home" />
+      <span class="badge-ep">CHAOS • LISTA</span>
     </div>
     <div class="top-actions">
       <div id="liveIndicator" class="live-pill" title="Stato sincronizzazione">
@@ -1569,94 +1534,45 @@
 
   <main class="container">
 
-    <!-- FACCIATA HOME (MODALITÀ PRE-SERATA): LOGO + SERATA IMMINENTE + LISTA + CALENDARIO EVENTI + DRINK CARD + THE 100's -->
+    <!-- HOME ESSENZIALE: SOLO LOGO + INSERIMENTO IN LISTA + LOCANDINA DI QUELLA SERATA + SPONSOR/SOCIAL IN BASSO -->
     <div id="homeView">
       <section class="card">
         <div class="logo-wrap">
           <img class="brand-logo-img" src="./chaos_logo_2.png" alt="CHAOS" />
         </div>
         <h1>CHAOS</h1>
-        <p class="subtitle">Scopri la serata imminente, mettiti in lista e consulta il calendario eventi.</p>
+        <p class="subtitle">Inserisci i tuoi dati per metterti in lista per questa serata.</p>
 
-        <!-- 1. CARD SERATA IMMINENTE IN EVIDENZA CON BADGE ANIMATO & BOTTONE RAPIDO -->
-        <div class="imminent-hero-card">
-          <span class="imminent-tag">🔥 SERATA IMMINENTE</span>
-          <div id="imminentEventTitle" class="imminent-name">CHAOS • THE 100's — EPISODIO ZERO</div>
-          <div id="imminentEventDate" class="imminent-date">Prossima serata CHAOS</div>
-          <button type="button" id="quickScrollToListBtn" class="btn-quick-list">📋 Mettiti in lista ora</button>
+        <h2 class="section-title">📋 Mettiti in Lista</h2>
+
+        <label for="listFirstName">Nome</label>
+        <input id="listFirstName" type="text" maxlength="40" placeholder="Es. Marco" />
+
+        <label for="listLastName">Cognome</label>
+        <input id="listLastName" type="text" maxlength="40" placeholder="Es. Rossi" />
+
+        <label for="listPhone">Cellulare</label>
+        <input id="listPhone" type="tel" maxlength="25" placeholder="Es. +39 333 1234567" />
+
+        <button id="submitListBtn" class="btn-primary">CONFERMA INSERIMENTO IN LISTA</button>
+
+        <div id="listConfirmationBox" class="list-success-banner hidden"></div>
+
+        <div class="privacy-note">
+          🔒 <strong>Tutela della privacy:</strong> i dati inseriti (Nome, Cognome e Cellulare) vengono salvati in modo riservato e sono visibili esclusivamente all'organizzazione CHAOS per la registrazione in lista e il controllo all'ingresso.
         </div>
 
-        <!-- 2. MODULO INSERIMENTO IN LISTA -->
-        <div id="listFormSection">
-          <h2 class="section-title">📋 Mettiti in Lista</h2>
-          <p class="section-sub">L'inserimento in lista è attivo esclusivamente per la <strong>serata imminente</strong>:</p>
-
-          <label for="listFirstName">Nome</label>
-          <input id="listFirstName" type="text" maxlength="40" placeholder="Es. Marco" />
-
-          <label for="listLastName">Cognome</label>
-          <input id="listLastName" type="text" maxlength="40" placeholder="Es. Rossi" />
-
-          <label for="listPhone">Cellulare</label>
-          <input id="listPhone" type="tel" maxlength="25" placeholder="Es. +39 333 1234567" />
-
-          <button id="submitListBtn" class="btn-primary">CONFERMA INSERIMENTO IN LISTA</button>
-
-          <div id="listConfirmationBox" class="list-success-banner hidden"></div>
-
-          <div class="privacy-note">
-            🔒 <strong>Tutela della privacy:</strong> i dati inseriti (Nome, Cognome e Cellulare) vengono salvati in modo riservato e sono visibili esclusivamente all'organizzazione CHAOS per la registrazione in lista e il controllo all'ingresso. Nessun altro cliente può visualizzare l'elenco degli iscritti.
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. CALENDARIO EVENTI CON LOCANDINE A SCHEDA GRANDE E DIDASCALIE -->
-      <section class="card" style="margin-top:16px;">
-        <h2 class="section-title">📅 Calendario Eventi</h2>
-        <p class="section-sub">Tutti gli appuntamenti CHAOS con locandine e didascalie.</p>
-        <div id="eventsFeedList" class="events-stack"></div>
-
-        <!-- 4. DRINK CARD FEDELTÀ (1-10) LEGATA AL NICKNAME -->
-        <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--border);">
-          <h2 class="section-title">🍹 Drink Card CHAOS (1 – 10)</h2>
-          <p class="section-sub">Ogni drink acquistato vale 1 timbro convalidato dallo staff. Raggiunti <strong>10 timbri</strong> hai diritto a <strong>1 Drink Omaggio</strong>!</p>
-
-          <div id="drinkCardLoginBox">
-            <label for="drinkNickInput">Il tuo Nickname</label>
-            <input id="drinkNickInput" type="text" maxlength="25" placeholder="Es. Marco99" />
-            <button id="openDrinkCardBtn" class="btn-primary">APRI LA MIA DRINK CARD</button>
-          </div>
-
-          <div id="drinkCardActiveBox" class="drink-card-shell hidden">
-            <div class="drink-card-top">
-              <div>
-                <div style="font-size:10px; font-weight:900; letter-spacing:0.08em; color:#f9a8d4; text-transform:uppercase;">TESSERA FEDELTÀ</div>
-                <div id="drinkCardOwnerLabel" class="drink-nick-badge">Nickname</div>
-              </div>
-              <div style="display:flex; align-items:center; gap:6px;">
-                <span id="drinkCardProgressPill" class="drink-count-pill">0 / 10</span>
-                <button id="switchDrinkNickBtn" class="btn-master-toggle" style="font-size:11px; padding:4px 8px;">Cambia</button>
-              </div>
-            </div>
-
-            <div id="drinkStampsGrid" class="drink-stamps-grid"></div>
-
-            <p id="drinkCardHintText" style="font-size:11.5px; color:#cbd5e1; margin:4px 0 0; text-align:center;">
-              Mostra questa scheda al bar: lo staff spunterà il prossimo numero con il PIN Staff.
-            </p>
-
-            <div id="drinkFreeRewardArea" class="hidden"></div>
+        <!-- LOCANDINA DI QUESTA SERATA (SENZA SPOILERARE PROSSIME SERATE) -->
+        <div id="tonightPosterCard" class="tonight-poster-box">
+          <img id="tonightPosterImg" class="event-poster-img" src="./chaos_logo_2.png" alt="Locandina serata" />
+          <div class="event-body">
+            <span id="tonightPosterDate" class="event-date-pill">Serata CHAOS</span>
+            <h3 id="tonightPosterTitle" class="event-title">CHAOS</h3>
+            <p id="tonightPosterCaption" class="event-caption"></p>
           </div>
         </div>
 
-        <!-- 5. BOX THE 100's IN SECONDA POSIZIONE -->
-        <div class="game-launcher-box">
-          <div class="game-launcher-badge">🎮 SEZIONE GIOCO LIVE</div>
-          <h2 style="margin:0 0 6px; font-size:18px; font-weight:900;">THE 100's — EPISODIO ZERO</h2>
-          <p class="section-sub" style="margin-bottom:12px;">Check-in bracciale 1–100, voto musicale in 4 round, Vibe, 10 Missioni e Ruota del Master.</p>
-          <button id="openThe100sBtn" class="btn-primary">ENTRA IN THE 100's</button>
-        </div>
-
+        <!-- SPONSOR & SOCIAL IN BASSO -->
         <div class="sponsor-card">
           <div class="sponsor-badge-row">
             <span class="sponsor-tag">⭐ SPONSOR UFFICIALE ⭐</span>
@@ -1694,10 +1610,48 @@
       </section>
     </div>
 
+    <!-- SCHERMATA DRINK CARD (1-10) LEGATA AL NICKNAME -->
+    <section id="drinkCardView" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+        <button id="backFromDrinkBtn" class="btn-master-toggle">← Home</button>
+        <span class="badge-ep">DRINK CARD • 1 – 10</span>
+      </div>
+
+      <h2 class="section-title">🍹 Drink Card CHAOS (1 – 10)</h2>
+      <p class="section-sub">Ogni drink acquistato vale 1 timbro convalidato dallo staff. Raggiunti <strong>10 timbri</strong> hai diritto a <strong>1 Drink Omaggio</strong>!</p>
+
+      <div id="drinkCardLoginBox">
+        <label for="drinkNickInput">Il tuo Nickname</label>
+        <input id="drinkNickInput" type="text" maxlength="25" placeholder="Es. Marco99" />
+        <button id="openDrinkCardBtn" class="btn-primary">APRI LA MIA DRINK CARD</button>
+      </div>
+
+      <div id="drinkCardActiveBox" class="drink-card-shell hidden">
+        <div class="drink-card-top">
+          <div>
+            <div style="font-size:10px; font-weight:900; letter-spacing:0.08em; color:#f9a8d4; text-transform:uppercase;">TESSERA FEDELTÀ</div>
+            <div id="drinkCardOwnerLabel" class="drink-nick-badge">Nickname</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span id="drinkCardProgressPill" class="drink-count-pill">0 / 10</span>
+            <button id="switchDrinkNickBtn" class="btn-master-toggle" style="font-size:11px; padding:4px 8px;">Cambia</button>
+          </div>
+        </div>
+
+        <div id="drinkStampsGrid" class="drink-stamps-grid"></div>
+
+        <p id="drinkCardHintText" style="font-size:11.5px; color:#cbd5e1; margin:4px 0 0; text-align:center;">
+          Mostra questa scheda al bar: lo staff spunterà il prossimo numero con il PIN Staff.
+        </p>
+
+        <div id="drinkFreeRewardArea" class="hidden"></div>
+      </div>
+    </section>
+
     <!-- SCHERMATA SERATA CONCLUSA (QUANDO IL MASTER CHIUDE THE 100's) -->
     <section id="endedView" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-        <button id="backFromEndedBtn" class="btn-master-toggle">← Home Liste &amp; Eventi</button>
+        <button id="backFromEndedBtn" class="btn-master-toggle">← Home</button>
       </div>
       <div class="logo-wrap">
         <img class="brand-logo-img" src="./chaos_logo_2.png" alt="CHAOS" />
@@ -1709,10 +1663,10 @@
       </div>
     </section>
 
-    <!-- SCHERMATA THE 100's: CHECK-IN GIOCATORE -->
+    <!-- SECONDA SCHERMATA: THE 100's CHECK-IN GIOCATORE -->
     <section id="checkinView" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-        <button id="backFromCheckinBtn" class="btn-master-toggle">← Home Liste &amp; Eventi</button>
+        <button id="backFromCheckinBtn" class="btn-master-toggle">← Home</button>
         <span class="badge-ep">THE 100's • EP. ZERO</span>
       </div>
       <div class="logo-wrap">
@@ -1737,12 +1691,15 @@
       <button id="joinBtn" class="btn-primary">ENTRA NEL GAME</button>
     </section>
 
-    <!-- SCHERMATA THE 100's: GIOCATORE LIVE -->
+    <!-- SECONDA SCHERMATA: THE 100's GIOCATORE LIVE -->
     <section id="playerView" class="card hidden">
       <div class="player-header">
         <div id="playerIdentity" class="player-tag">Bracciale #-- • Giocatore</div>
         <div class="player-header-right">
           <button id="backFromGameBtn" class="btn-master-toggle">Home</button>
+          <button id="toggleChatBtn" class="btn-chat-pill">
+            <span>💬 Chat</span>
+          </button>
           <button id="toggleVibeBtn" class="btn-vibe-pill">
             <span id="vibeDot" class="vibe-badge-dot hidden"></span>
             <span>💌 Vibe</span>
@@ -1761,6 +1718,25 @@
           <button id="replyPingBtn" class="btn-ping-reply">Ricambia</button>
           <button id="dismissPingBtn" class="btn-ping-dismiss">Chiudi</button>
         </div>
+      </div>
+
+      <!-- CHAT GENERICA SOLO PER BRACCIALI ATTIVI IN SERATA -->
+      <div id="chatPanel" class="chat-panel hidden">
+        <div class="vibe-header">
+          <span style="font-size:12px; font-weight:900; color:#7dd3fc; letter-spacing:0.06em;">💬 CHAT SERATA • SOLO BRACCIALI (1–100)</span>
+          <span id="chatOnlineCount" class="mission-progress-pill" style="background:rgba(56,189,248,0.18); border-color:rgba(56,189,248,0.5); color:#bae6fd;">0 presenti</span>
+        </div>
+        <p style="font-size:11.5px; color:#cbd5e1; margin:0 0 10px; line-height:1.35;">
+          Spazio aperto solo a chi ha registrato il proprio bracciale nella serata in corso.
+        </p>
+
+        <div id="chatMessagesFeed" class="chat-feed"></div>
+
+        <div class="chat-compose-row">
+          <input id="chatMessageInput" type="text" maxlength="160" placeholder="Scrivi in chat alla serata..." />
+          <button id="sendChatBtn" type="button" class="btn-chat-send">Invia</button>
+        </div>
+        <p id="chatFeedback" style="font-size:11.5px; color:#94a3b8; margin:6px 0 0; min-height:16px;"></p>
       </div>
 
       <div id="vibePanel" class="vibe-panel hidden">
@@ -1882,7 +1858,7 @@
     <!-- PIN MASTER -->
     <section id="masterPinView" class="card hidden">
       <h2 style="margin:0 0 6px; text-align:center;">Accesso Regia Master</h2>
-      <p class="subtitle">Inserisci il PIN per gestire liste, eventi/locandine, Drink Card e round.</p>
+      <p class="subtitle">Inserisci il PIN per gestire lista, locandina della serata, Drink Card, Chat e THE 100's.</p>
       <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Inserisci il PIN Master" />
       <div class="btn-row">
         <button id="cancelPinBtn" class="btn-secondary">Annulla</button>
@@ -1894,17 +1870,30 @@
     <section id="masterView" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
         <h2 style="margin:0; font-size:19px;">Regia Master</h2>
-        <div style="display:flex; gap:6px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button id="backToHomeFromMasterBtn" class="btn-master-toggle">Home</button>
-          <button id="backToPlayerBtn" class="btn-master-toggle">Vista Game</button>
+          <button id="openDrinkFromMasterBtn" class="btn-master-toggle">Drink Card</button>
+          <button id="backToPlayerBtn" class="btn-master-toggle">THE 100's</button>
         </div>
       </div>
 
       <div id="masterStatusBanner" class="status-banner">Stato: In attesa • Round 1</div>
       <div id="syncDiagText" style="font-size:11px; color:#94a3b8; text-align:center; margin-bottom:10px;">Stato cloud in attesa di verifica...</div>
 
-      <!-- SEZIONE PRIVATA ORGANIZZATORE: LISTA ISCRITTI -->
+      <!-- MODERAZIONE CHAT GENERICA SERATA -->
       <div class="master-section" style="border-top:none; padding-top:0; margin-top:0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+          <h3 style="margin:0;">Chat Serata (Bracciali 1–100)</h3>
+          <span id="masterChatCountBadge" class="mission-progress-pill">0 msg</span>
+        </div>
+        <button id="clearChatBtn" type="button" class="btn-secondary" style="margin-bottom:8px; color:#fca5a5;">Svuota Chat Serata</button>
+        <div id="masterChatModBox" class="log-box" style="max-height:180px;">
+          <div class="log-row"><span style="color:var(--muted);">Nessun messaggio in chat</span></div>
+        </div>
+      </div>
+
+      <!-- SEZIONE PRIVATA ORGANIZZATORE: LISTA ISCRITTI -->
+      <div class="master-section">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
           <h3 style="margin:0;">Lista Iscritti (Privata Organizzatore)</h3>
           <span id="guestCountBadge" class="mission-progress-pill">0 iscritti</span>
@@ -1935,16 +1924,16 @@
         </div>
       </div>
 
-      <!-- AGGIUNGI FOTO / LOCANDINA E DIDASCALIE AGLI EVENTI -->
+      <!-- LOCANDINA & DIDASCALIA SERATA IN HOME -->
       <div class="master-section">
-        <h3>Aggiungi Evento, Locandina &amp; Didascalia</h3>
+        <h3>Locandina &amp; Didascalia Serata (in Home)</h3>
         <label for="evTitleInput">Titolo serata</label>
         <input id="evTitleInput" type="text" maxlength="80" placeholder="Es. CHAOS • Saturday Night" />
 
         <label for="evDateInput">Data e orario</label>
         <input id="evDateInput" type="text" maxlength="60" placeholder="Es. Sabato 12 Dicembre • Ore 23:30" />
 
-        <label for="evCaptionInput">Didascalia evento</label>
+        <label for="evCaptionInput">Didascalia serata</label>
         <textarea id="evCaptionInput" maxlength="500" placeholder="Scrivi qui la didascalia della serata, info liste, ospiti o dress code..."></textarea>
 
         <label for="evPosterFileInput">Carica Locandina / Foto dal dispositivo</label>
@@ -1953,17 +1942,7 @@
         <label for="evPosterUrlInput">Oppure incolla link diretto immagine locandina</label>
         <input id="evPosterUrlInput" type="text" placeholder="Es. ./locandina-sabato.jpg o https://..." />
 
-        <label class="checkbox-row">
-          <input id="evIsImminentCheck" type="checkbox" checked />
-          <span>Imposta come <strong>Serata Imminente</strong> (lista attiva in Home)</span>
-        </label>
-
-        <label class="checkbox-row">
-          <input id="evAllowPosterListCheck" type="checkbox" />
-          <span>Consenti lista anche sotto questa locandina (se futura)</span>
-        </label>
-
-        <button id="addEventBtn" class="btn-primary" style="margin-bottom:12px;">PUBBLICA EVENTO IN CALENDARIO</button>
+        <button id="addEventBtn" class="btn-primary" style="margin-bottom:12px;">AGGIORNA LOCANDINA IN HOME</button>
 
         <div id="masterEventsList"></div>
       </div>
@@ -2054,7 +2033,7 @@
   </main>
 
   <script>
-    const BUILD_TAG = 'v10_2026_12_06_preserata_order';
+    const BUILD_TAG = 'v12_2026_12_06_bracelet_chat';
     const CHAOS_LOGO_SRC = './chaos_logo_2.png';
 
     const GENRES = {
@@ -2097,9 +2076,9 @@
     const DEFAULT_EVENTS = [
       {
         id: 'ev_default_1',
-        title: "CHAOS • THE 100's — EPISODIO ZERO",
-        dateLabel: 'Prossima serata CHAOS',
-        caption: 'Mettiti in lista qui sopra per la serata imminente e preparati al game: 4 round di voto musicale, Vibe in pista, 10 missioni e Ruota del Master.',
+        title: 'CHAOS • Serata Live',
+        dateLabel: 'Stasera • CHAOS',
+        caption: 'Mettiti in lista qui sopra per entrare in serata.',
         poster: './chaos_logo_2.png',
         isImminent: true,
         allowPosterList: false
@@ -2110,9 +2089,9 @@
     const STAFF_PIN = '2026';
     const DEFAULT_DB_URL = 'https://iconika-100s-default-rtdb.europe-west1.firebasedatabase.app';
 
-    const STORAGE_KEY = 'chaos_100s_state_v10';
-    const PLAYER_KEY = 'chaos_100s_player_v10';
-    const DRINK_NICK_KEY = 'chaos_drink_card_nick_v10';
+    const STORAGE_KEY = 'chaos_100s_state_v12';
+    const PLAYER_KEY = 'chaos_100s_player_v12';
+    const DRINK_NICK_KEY = 'chaos_drink_card_nick_v12';
     const DB_KEY = 'chaos_100s_db_url';
 
     function isValidStaffPin(enteredPin) {
@@ -2147,6 +2126,7 @@
       votes: { red: 0, blue: 0, green: 0, yellow: 0 },
       voteLogs: [],
       pings: [],
+      chatMessages: [],
       verdictColor: 'red',
       prizesClaimed: [false, false, false, false, false],
       winners: [],
@@ -2170,9 +2150,11 @@
     }
 
     let cloudErrorMsg = '';
-    let activeScreen = 'home'; // 'home' | 'game' | 'master' | 'pin'
+    let activeScreen = 'home'; // 'home' | 'game' | 'drink' | 'master' | 'pin'
     let isVibeOpen = false;
     let isMissionsOpen = false;
+    let isChatOpen = false;
+    let lastSentChatAt = 0;
     let vibeRadarEnabled = true;
     let currentIncomingPing = null;
     let dismissedPingIds = new Set();
@@ -2184,7 +2166,6 @@
     let lastAnnouncedDuration = 0;
     let lastAnnouncedVerdictKey = '';
     let uploadedPosterDataUrl = '';
-    let openPosterFormEventId = '';
     let deletedEventIds = new Set();
 
     function triggerVibrate(pattern) {
@@ -2239,7 +2220,7 @@
       }));
     }
 
-    function getImminentEvent() {
+    function getTonightEvent() {
       const list = getEventsList();
       return list.find(e => e.isImminent) || list[0];
     }
@@ -2258,6 +2239,19 @@
         Number(item.bracelet) <= 100 &&
         typeof item.nick === 'string' &&
         item.nick.trim().length > 0
+      );
+    }
+
+    function getSessionChatMessages() {
+      const list = Array.isArray(gameState.chatMessages) ? gameState.chatMessages : [];
+      return list.filter(msg =>
+        msg &&
+        msg.sessionId === gameState.sessionId &&
+        Number.isInteger(Number(msg.bracelet)) &&
+        Number(msg.bracelet) >= 1 &&
+        Number(msg.bracelet) <= 100 &&
+        typeof msg.text === 'string' &&
+        msg.text.trim().length > 0
       );
     }
 
@@ -2324,6 +2318,7 @@
           votes: gameState.votes || { red: 0, blue: 0, green: 0, yellow: 0 },
           voteLogs: gameState.voteLogs || [],
           pings: gameState.pings || [],
+          chatMessages: getSessionChatMessages(),
           prizesClaimed: gameState.prizesClaimed || [false, false, false, false, false],
           winners: gameState.winners || [],
           missionWinner: gameState.missionWinner || null,
@@ -2385,12 +2380,16 @@
             if (!Array.isArray(merged.guestList)) {
               merged.guestList = [];
             }
+            if (!Array.isArray(merged.chatMessages)) {
+              merged.chatMessages = [];
+            }
             if (!merged.drinkCards || typeof merged.drinkCards !== 'object') {
               merged.drinkCards = {};
             }
             gameState = merged;
             if (!gameState.sessionId) gameState.sessionId = createSessionId();
             gameState.activePlayers = getSessionActivePlayers();
+            gameState.chatMessages = getSessionChatMessages();
             localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
             renderAll();
           } else {
@@ -2407,6 +2406,7 @@
           gameState = Object.assign({}, gameState, local);
           if (!gameState.sessionId) gameState.sessionId = createSessionId();
           gameState.activePlayers = getSessionActivePlayers();
+          gameState.chatMessages = getSessionChatMessages();
           renderAll();
         }
       }
@@ -2418,6 +2418,93 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function renderChatPanel() {
+      const panel = document.getElementById('chatPanel');
+      const toggleBtn = document.getElementById('toggleChatBtn');
+      toggleBtn.classList.toggle('active', isChatOpen);
+
+      if (!isChatOpen || !player) {
+        panel.classList.add('hidden');
+        return;
+      }
+      panel.classList.remove('hidden');
+
+      const activeList = getSessionActivePlayers();
+      document.getElementById('chatOnlineCount').textContent = `${activeList.length} ${activeList.length === 1 ? 'presente' : 'presenti'}`;
+
+      const msgs = getSessionChatMessages().slice(-40);
+      const feedEl = document.getElementById('chatMessagesFeed');
+      if (msgs.length === 0) {
+        feedEl.innerHTML = '<div style="text-align:center; font-size:12px; color:var(--muted); padding:14px 6px;">Nessun messaggio ancora. Rompi il ghiaccio con chi ha il bracciale in serata!</div>';
+      } else {
+        feedEl.innerHTML = msgs.map(m => {
+          const isMine = Number(m.bracelet) === Number(player.bracelet) && m.nick === player.nick;
+          const timeStr = m.time || '';
+          return `
+            <div class="chat-bubble ${isMine ? 'mine' : ''}">
+              <div class="chat-meta">
+                <span class="chat-sender">#${Number(m.bracelet)} • ${escapeHtml(m.nick)}</span>
+                <span class="chat-time">${escapeHtml(timeStr)}</span>
+              </div>
+              <div class="chat-text">${escapeHtml(m.text)}</div>
+            </div>
+          `;
+        }).join('');
+        feedEl.scrollTop = feedEl.scrollHeight;
+      }
+    }
+
+    async function sendChatMessage() {
+      const fb = document.getElementById('chatFeedback');
+      const inputEl = document.getElementById('chatMessageInput');
+
+      if (!isValidPlayerIdentity(player, gameState.sessionId)) {
+        clearStoredPlayer();
+        renderAll();
+        return;
+      }
+
+      const cleanText = (inputEl.value || '').replace(/\s+/g, ' ').trim();
+      if (!cleanText) {
+        fb.textContent = 'Scrivi un messaggio prima di inviare.';
+        fb.style.color = '#fca5a5';
+        return;
+      }
+
+      const now = Date.now();
+      if (now - lastSentChatAt < 3500) {
+        fb.textContent = 'Attendi qualche secondo prima di inviare un altro messaggio.';
+        fb.style.color = '#fde047';
+        return;
+      }
+
+      await pullState();
+
+      const stillPresent = findActivePlayerByBracelet(player.bracelet);
+      if (!stillPresent) {
+        fb.textContent = 'Solo i bracciali registrati nella serata in corso possono scrivere in chat.';
+        fb.style.color = '#fca5a5';
+        return;
+      }
+
+      const existingMsgs = getSessionChatMessages();
+      existingMsgs.push({
+        id: 'chat_' + now + '_' + Math.random().toString(36).slice(2, 6),
+        sessionId: gameState.sessionId,
+        bracelet: Number(player.bracelet),
+        nick: player.nick,
+        text: cleanText.slice(0, 160),
+        time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+        createdAt: now
+      });
+
+      gameState.chatMessages = existingMsgs.slice(-80);
+      lastSentChatAt = now;
+      inputEl.value = '';
+      fb.textContent = '';
+      await pushState();
     }
 
     async function addGuestToEvent(firstName, lastName, phone, eventObj) {
@@ -2568,89 +2655,14 @@
 
     function renderHomeSections() {
       renderDrinkCardSection();
+      const tonight = getTonightEvent();
+      const posterSrc = tonight.poster && tonight.poster.trim() ? tonight.poster.trim() : CHAOS_LOGO_SRC;
 
-      const events = getEventsList();
-      const imminent = getImminentEvent();
-
-      document.getElementById('imminentEventTitle').textContent = imminent.title;
-      document.getElementById('imminentEventDate').textContent = imminent.dateLabel || 'Serata imminente CHAOS';
-
-      const feedEl = document.getElementById('eventsFeedList');
-      feedEl.innerHTML = events.map(ev => {
-        const posterSrc = ev.poster && ev.poster.trim() ? ev.poster.trim() : CHAOS_LOGO_SRC;
-        const isNext = ev.id === imminent.id;
-        const canBookUnderPoster = !isNext && Boolean(ev.allowPosterList);
-        const isFormOpen = canBookUnderPoster && openPosterFormEventId === ev.id;
-
-        return `
-          <article class="event-card ${isNext ? 'imminent' : ''}">
-            <img class="event-poster-img" src="${escapeHtml(posterSrc)}" alt="${escapeHtml(ev.title)}" />
-            <div class="event-body">
-              <div class="event-badges-row">
-                ${isNext ? '<span class="event-next-pill">Serata Imminente • Lista aperta sopra</span>' : ''}
-                ${ev.dateLabel ? `<span class="event-date-pill">${escapeHtml(ev.dateLabel)}</span>` : ''}
-              </div>
-              <h3 class="event-title">${escapeHtml(ev.title)}</h3>
-              <p class="event-caption">${escapeHtml(ev.caption)}</p>
-
-              ${canBookUnderPoster ? `
-                <button type="button" class="event-poster-list-btn" data-open-poster-list="${escapeHtml(ev.id)}">
-                  ${isFormOpen ? 'Chiudi modulo lista' : '📋 Mettiti in lista per questa data'}
-                </button>
-              ` : ''}
-
-              ${isFormOpen ? `
-                <div class="poster-inline-form">
-                  <label>Nome</label>
-                  <input type="text" maxlength="40" placeholder="Es. Marco" data-pf-first="${escapeHtml(ev.id)}" />
-                  <label>Cognome</label>
-                  <input type="text" maxlength="40" placeholder="Es. Rossi" data-pf-last="${escapeHtml(ev.id)}" />
-                  <label>Cellulare</label>
-                  <input type="tel" maxlength="25" placeholder="Es. +39 333 1234567" data-pf-phone="${escapeHtml(ev.id)}" />
-                  <button type="button" class="btn-primary" data-pf-submit="${escapeHtml(ev.id)}">CONFERMA LISTA PER QUESTA DATA</button>
-                  <div class="privacy-note">
-                    🔒 I tuoi dati restano privati e visibili solo all'organizzazione CHAOS.
-                  </div>
-                </div>
-              ` : ''}
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      feedEl.querySelectorAll('[data-open-poster-list]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const evId = btn.dataset.openPosterList;
-          openPosterFormEventId = openPosterFormEventId === evId ? '' : evId;
-          renderHomeSections();
-        });
-      });
-
-      feedEl.querySelectorAll('[data-pf-submit]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const evId = btn.dataset.pfSubmit;
-          const evObj = events.find(e => e.id === evId);
-          if (!evObj) return;
-
-          const fEl = feedEl.querySelector(`[data-pf-first="${evId}"]`);
-          const lEl = feedEl.querySelector(`[data-pf-last="${evId}"]`);
-          const pEl = feedEl.querySelector(`[data-pf-phone="${evId}"]`);
-
-          const firstName = fEl ? fEl.value.trim() : '';
-          const lastName = lEl ? lEl.value.trim() : '';
-          const phone = pEl ? pEl.value.trim() : '';
-
-          if (!firstName || !lastName || !phone) {
-            alert('Compila Nome, Cognome e numero di Cellulare per metterti in lista.');
-            return;
-          }
-
-          await addGuestToEvent(firstName, lastName, phone, evObj);
-          openPosterFormEventId = '';
-          triggerVibrate(40);
-          alert(`Perfetto ${firstName} ${lastName}, sei stato inserito in lista per "${evObj.title}".`);
-        });
-      });
+      document.getElementById('tonightPosterImg').src = posterSrc;
+      document.getElementById('tonightPosterImg').alt = tonight.title || 'Locandina serata';
+      document.getElementById('tonightPosterDate').textContent = tonight.dateLabel || 'Serata CHAOS';
+      document.getElementById('tonightPosterTitle').textContent = tonight.title || 'CHAOS';
+      document.getElementById('tonightPosterCaption').textContent = tonight.caption || '';
     }
 
     function getPlayerMissionProgress() {
@@ -3092,6 +3104,7 @@
       renderHomeSections();
 
       const homeView = document.getElementById('homeView');
+      const drinkCardView = document.getElementById('drinkCardView');
       const endedView = document.getElementById('endedView');
       const checkinView = document.getElementById('checkinView');
       const playerView = document.getElementById('playerView');
@@ -3099,6 +3112,7 @@
       const masterView = document.getElementById('masterView');
 
       homeView.classList.add('hidden');
+      drinkCardView.classList.add('hidden');
       endedView.classList.add('hidden');
       checkinView.classList.add('hidden');
       playerView.classList.add('hidden');
@@ -3113,6 +3127,12 @@
 
       if (activeScreen === 'pin') {
         masterPinView.classList.remove('hidden');
+        return;
+      }
+
+      if (activeScreen === 'drink') {
+        drinkCardView.classList.remove('hidden');
+        renderDrinkCardSection();
         return;
       }
 
@@ -3136,6 +3156,7 @@
       document.getElementById('playerRoundPill').textContent = `ROUND ${gameState.round} / 4`;
 
       syncIncomingPings();
+      renderChatPanel();
       renderVibePanel();
       renderMissionsPanel();
 
@@ -3243,8 +3264,33 @@
         }
       }
 
+      const chatMsgs = getSessionChatMessages();
+      document.getElementById('masterChatCountBadge').textContent = `${chatMsgs.length} msg`;
+      const masterChatBox = document.getElementById('masterChatModBox');
+      if (chatMsgs.length === 0) {
+        masterChatBox.innerHTML = '<div class="log-row"><span style="color:var(--muted);">Nessun messaggio in chat</span></div>';
+      } else {
+        masterChatBox.innerHTML = chatMsgs.slice().reverse().map(m => `
+          <div class="log-row">
+            <span style="min-width:0; flex:1;">
+              <strong style="color:#7dd3fc;">#${Number(m.bracelet)} ${escapeHtml(m.nick)}:</strong>
+              <span>${escapeHtml(m.text)}</span>
+            </span>
+            <button type="button" class="btn-mini-check" style="padding:3px 7px; font-size:10px; background:rgba(239,68,68,0.2); border-color:rgba(239,68,68,0.5); color:#fecaca;" data-del-chat="${escapeHtml(m.id)}">Elimina</button>
+          </div>
+        `).join('');
+
+        masterChatBox.querySelectorAll('[data-del-chat]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const msgId = btn.dataset.delChat;
+            gameState.chatMessages = getSessionChatMessages().filter(item => item.id !== msgId);
+            await pushState();
+          });
+        });
+      }
+
       const evs = getEventsList();
-      const imminent = getImminentEvent();
+      const tonight = getTonightEvent();
 
       const filterSelect = document.getElementById('masterGuestFilterSelect');
       const prevFilter = filterSelect.value || 'ALL';
@@ -3331,53 +3377,22 @@
       }
 
       const masterEvBox = document.getElementById('masterEventsList');
-      masterEvBox.innerHTML = evs.map(ev => {
-        const isNext = ev.id === imminent.id;
-        return `
-          <div class="master-event-item">
-            <div class="master-event-top">
-              <span><strong>${escapeHtml(ev.title)}</strong> • ${escapeHtml(ev.dateLabel || '')}</span>
-              ${isNext ? '<span class="event-next-pill">Imminente</span>' : ''}
-            </div>
-            <div class="master-event-actions">
-              ${!isNext ? `<button type="button" class="btn-mini-check" data-set-imminent="${escapeHtml(ev.id)}">Imposta Imminente</button>` : ''}
-              ${!isNext ? `<button type="button" class="btn-mini-check" data-toggle-poster-list="${escapeHtml(ev.id)}">${ev.allowPosterList ? 'Lista locandina: ATTIVA' : 'Consenti lista sotto locandina'}</button>` : ''}
-              <button type="button" class="btn-mini-check" style="background:rgba(239,68,68,0.2); border-color:rgba(239,68,68,0.5); color:#fecaca;" data-evid="${escapeHtml(ev.id)}">Elimina</button>
-            </div>
+      masterEvBox.innerHTML = `
+        <div class="master-event-item">
+          <div class="master-event-top">
+            <span><strong>Attiva in Home:</strong> ${escapeHtml(tonight.title)} • ${escapeHtml(tonight.dateLabel || '')}</span>
           </div>
-        `;
-      }).join('');
-
-      masterEvBox.querySelectorAll('[data-set-imminent]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const targetId = btn.dataset.setImminent;
-          gameState.events = getEventsList().map(e => Object.assign({}, e, {
-            isImminent: e.id === targetId
-          }));
-          await pushState();
-        });
-      });
-
-      masterEvBox.querySelectorAll('[data-toggle-poster-list]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const targetId = btn.dataset.togglePosterList;
-          gameState.events = getEventsList().map(e =>
-            e.id === targetId ? Object.assign({}, e, { allowPosterList: !e.allowPosterList }) : e
-          );
-          await pushState();
-        });
-      });
+          <div class="master-event-actions">
+            <button type="button" class="btn-mini-check" style="background:rgba(239,68,68,0.2); border-color:rgba(239,68,68,0.5); color:#fecaca;" data-evid="${escapeHtml(tonight.id)}">Ripristina Predefinita</button>
+          </div>
+        </div>
+      `;
 
       masterEvBox.querySelectorAll('[data-evid]').forEach(btn => {
         btn.addEventListener('click', async () => {
           const idToDel = btn.dataset.evid;
           deletedEventIds.add(idToDel);
-          const remaining = (Array.isArray(gameState.events) ? gameState.events : [])
-            .filter(e => e && e.id !== idToDel && !deletedEventIds.has(e.id));
-          if (remaining.length > 0 && !remaining.some(e => e.isImminent)) {
-            remaining[0].isImminent = true;
-          }
-          gameState.events = remaining;
+          gameState.events = DEFAULT_EVENTS.slice();
           await pushState();
         });
       });
@@ -3486,16 +3501,37 @@
       pushState();
     }
 
-    // Bottone rapido "Mettiti in lista ora" nella Card Serata Imminente
-    document.getElementById('quickScrollToListBtn').addEventListener('click', () => {
-      const target = document.getElementById('listFormSection');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        setTimeout(() => {
-          const firstNameInput = document.getElementById('listFirstName');
-          if (firstNameInput) firstNameInput.focus();
-        }, 350);
+    // Chat generica eventi
+    document.getElementById('toggleChatBtn').addEventListener('click', () => {
+      isChatOpen = !isChatOpen;
+      if (isChatOpen) {
+        isVibeOpen = false;
+        isMissionsOpen = false;
       }
+      renderChatPanel();
+      renderVibePanel();
+      renderMissionsPanel();
+      if (isChatOpen) {
+        setTimeout(() => {
+          const inp = document.getElementById('chatMessageInput');
+          if (inp) inp.focus();
+        }, 120);
+      }
+    });
+
+    document.getElementById('sendChatBtn').addEventListener('click', sendChatMessage);
+
+    document.getElementById('chatMessageInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        sendChatMessage();
+      }
+    });
+
+    document.getElementById('clearChatBtn').addEventListener('click', async () => {
+      if (!confirm('Vuoi svuotare tutti i messaggi della chat della serata?')) return;
+      gameState.chatMessages = [];
+      await pushState();
     });
 
     // Drink Card login / switch nickname
@@ -3526,10 +3562,14 @@
       renderDrinkCardSection();
     });
 
-    document.getElementById('openThe100sBtn').addEventListener('click', () => {
-      activeScreen = 'game';
+    document.getElementById('backFromDrinkBtn').addEventListener('click', () => {
+      activeScreen = 'home';
       renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('openDrinkFromMasterBtn').addEventListener('click', () => {
+      activeScreen = 'drink';
+      renderAll();
     });
 
     document.getElementById('homeBrandBtn').addEventListener('click', () => {
@@ -3557,26 +3597,26 @@
       renderAll();
     });
 
-    // Inserimento in lista per la serata imminente
+    // Inserimento in lista per la serata attiva
     document.getElementById('submitListBtn').addEventListener('click', async () => {
       const firstName = document.getElementById('listFirstName').value.trim();
       const lastName = document.getElementById('listLastName').value.trim();
       const phone = document.getElementById('listPhone').value.trim();
-      const imminent = getImminentEvent();
+      const tonight = getTonightEvent();
 
       if (!firstName || !lastName || !phone) {
         alert('Compila Nome, Cognome e numero di Cellulare per metterti in lista.');
         return;
       }
 
-      await addGuestToEvent(firstName, lastName, phone, imminent);
+      await addGuestToEvent(firstName, lastName, phone, tonight);
 
       document.getElementById('listFirstName').value = '';
       document.getElementById('listLastName').value = '';
       document.getElementById('listPhone').value = '';
 
       const confirmBox = document.getElementById('listConfirmationBox');
-      confirmBox.textContent = `✅ Perfetto ${firstName} ${lastName}, sei stato inserito in lista per la serata imminente "${imminent.title}". I tuoi dati restano privati per l'organizzazione.`;
+      confirmBox.textContent = `✅ Perfetto ${firstName} ${lastName}, sei stato inserito in lista per "${tonight.title}". I tuoi dati restano privati per l'organizzazione.`;
       confirmBox.classList.remove('hidden');
       triggerVibrate(40);
     });
@@ -3585,7 +3625,7 @@
       renderMaster();
     });
 
-    // Caricamento locandina da file in Regia Master
+    // Caricamento locandina serata da file in Regia Master
     document.getElementById('evPosterFileInput').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       uploadedPosterDataUrl = '';
@@ -3613,29 +3653,22 @@
       const dateLabel = document.getElementById('evDateInput').value.trim();
       const caption = document.getElementById('evCaptionInput').value.trim();
       const urlVal = document.getElementById('evPosterUrlInput').value.trim();
-      const isImminent = document.getElementById('evIsImminentCheck').checked;
-      const allowPosterList = document.getElementById('evAllowPosterListCheck').checked;
 
       if (!title || !caption) {
-        alert('Inserisci almeno il titolo e la didascalia dell\'evento.');
+        alert('Inserisci almeno il titolo e la didascalia della serata.');
         return;
       }
 
       const poster = uploadedPosterDataUrl || urlVal || CHAOS_LOGO_SRC;
-      let currentEvents = getEventsList().filter(e => e.id !== 'ev_default_1');
-      if (isImminent) {
-        currentEvents = currentEvents.map(e => Object.assign({}, e, { isImminent: false }));
-      }
-      currentEvents.unshift({
-        id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+      gameState.events = [{
+        id: 'ev_tonight_' + Date.now(),
         title,
-        dateLabel: dateLabel || 'Prossimo appuntamento CHAOS',
+        dateLabel: dateLabel || 'Serata CHAOS',
         caption,
         poster,
-        isImminent,
-        allowPosterList: !isImminent && allowPosterList
-      });
-      gameState.events = currentEvents;
+        isImminent: true,
+        allowPosterList: false
+      }];
       await pushState();
 
       document.getElementById('evTitleInput').value = '';
@@ -3643,9 +3676,8 @@
       document.getElementById('evCaptionInput').value = '';
       document.getElementById('evPosterUrlInput').value = '';
       document.getElementById('evPosterFileInput').value = '';
-      document.getElementById('evAllowPosterListCheck').checked = false;
       uploadedPosterDataUrl = '';
-      alert('Evento pubblicato nel Calendario Eventi!');
+      alert('Locandina e didascalia della serata aggiornate in Home!');
     });
 
     document.getElementById('copyGuestListBtn').addEventListener('click', async () => {
@@ -3721,14 +3753,22 @@
 
     document.getElementById('toggleVibeBtn').addEventListener('click', () => {
       isVibeOpen = !isVibeOpen;
-      if (isVibeOpen) isMissionsOpen = false;
+      if (isVibeOpen) {
+        isMissionsOpen = false;
+        isChatOpen = false;
+      }
+      renderChatPanel();
       renderVibePanel();
       renderMissionsPanel();
     });
 
     document.getElementById('toggleMissionsBtn').addEventListener('click', async () => {
       isMissionsOpen = !isMissionsOpen;
-      if (isMissionsOpen) isVibeOpen = false;
+      if (isMissionsOpen) {
+        isVibeOpen = false;
+        isChatOpen = false;
+      }
+      renderChatPanel();
       renderVibePanel();
       renderMissionsPanel();
       if (isMissionsOpen) await checkAndClaimMissionWinner();
@@ -3909,7 +3949,7 @@
     });
 
     document.getElementById('resetAllBtn').addEventListener('click', async () => {
-      if (!confirm('Vuoi resettare tutti i round, i voti, le missioni e i premi della serata?')) return;
+      if (!confirm('Vuoi resettare tutti i round, i voti, le missioni, la chat e i premi della serata?')) return;
       gameState = Object.assign({}, gameState, {
         sessionId: createSessionId(),
         phase: 'waiting',
@@ -3920,6 +3960,7 @@
         votes: { red: 0, blue: 0, green: 0, yellow: 0 },
         voteLogs: [],
         pings: [],
+        chatMessages: [],
         verdictColor: 'red',
         prizesClaimed: [false, false, false, false, false],
         winners: [],
@@ -3941,6 +3982,7 @@
       gameState.sessionId = createSessionId();
       gameState.activePlayers = [];
       gameState.pings = [];
+      gameState.chatMessages = [];
       gameState.phase = 'ended';
       clearStoredPlayer();
       dismissedPingIds.clear();
@@ -3998,4 +4040,4 @@
     renderAll();
   </script>
 </body>
-        </html>
+  </html>
