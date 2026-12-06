@@ -255,6 +255,17 @@
       margin: 0 0 14px;
     }
 
+    .drink-nick-reminder {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #fef08a;
+    }
+
     .tonight-poster-box {
       margin-top: 20px;
       border-radius: 18px;
@@ -1670,7 +1681,7 @@
       </div>
 
       <h2 class="section-title">🍹 Drink Card CHAOS (1 – 10)</h2>
-      <p class="section-sub">Ogni drink acquistato vale 1 timbro convalidato dallo staff. Raggiunti <strong>10 timbri</strong> hai diritto a <strong>1 Drink Omaggio</strong>!</p>
+      <p class="section-sub">Ogni drink acquistato vale 1 timbro convalidato dallo staff. I timbri restano salvati anche per le serate successive: raggiunti <strong>10 timbri</strong> hai diritto a <strong>1 Drink Omaggio</strong>!</p>
 
       <div id="drinkCardLoginBox">
         <label for="drinkNickInput">Il tuo Nickname</label>
@@ -1697,6 +1708,10 @@
         </p>
 
         <div id="drinkFreeRewardArea" class="hidden"></div>
+      </div>
+
+      <div class="drink-nick-reminder">
+        💡 <strong>Ricorda per la prossima serata:</strong> i tuoi timbri restano salvati nel cloud. Quando torni, usa sempre lo <strong>stesso identico Nickname</strong> (senza cambiarlo o aggiungere spazi) per ritrovare la tua card con i punti già segnati.
       </div>
     </section>
 
@@ -2085,7 +2100,7 @@
   </main>
 
   <script>
-    const BUILD_TAG = 'v14_2026_12_06_pwa_icons';
+    const BUILD_TAG = 'v15_2026_12_06_drink_reminder';
     const CHAOS_LOGO_SRC = './chaos_logo_2.png';
 
     const GENRES = {
