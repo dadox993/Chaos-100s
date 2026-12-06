@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>CHAOS • Lista & Serata</title>
+  <meta name="theme-color" content="#07070c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CHAOS" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon_192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon_512.png" />
+  <link rel="apple-touch-icon" href="./icon_192.png" />
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
       --bg: #07070c;
@@ -2077,7 +2085,7 @@
   </main>
 
   <script>
-    const BUILD_TAG = 'v13_2026_12_06_client_shortcuts';
+    const BUILD_TAG = 'v14_2026_12_06_pwa_icons';
     const CHAOS_LOGO_SRC = './chaos_logo_2.png';
 
     const GENRES = {
@@ -2133,9 +2141,9 @@
     const STAFF_PIN = '2026';
     const DEFAULT_DB_URL = 'https://iconika-100s-default-rtdb.europe-west1.firebasedatabase.app';
 
-    const STORAGE_KEY = 'chaos_100s_state_v13';
-    const PLAYER_KEY = 'chaos_100s_player_v13';
-    const DRINK_NICK_KEY = 'chaos_drink_card_nick_v13';
+    const STORAGE_KEY = 'chaos_100s_state_v14';
+    const PLAYER_KEY = 'chaos_100s_player_v14';
+    const DRINK_NICK_KEY = 'chaos_drink_card_nick_v14';
     const DB_KEY = 'chaos_100s_db_url';
 
     function isValidStaffPin(enteredPin) {
@@ -2194,7 +2202,7 @@
     }
 
     let cloudErrorMsg = '';
-    let activeScreen = 'home'; // 'home' | 'game' | 'drink' | 'master' | 'pin'
+    let activeScreen = 'home';
     let isVibeOpen = false;
     let isMissionsOpen = false;
     let isChatOpen = false;
@@ -3545,7 +3553,6 @@
       pushState();
     }
 
-    // Accesso clienti dalla Home a Game/Chat e Drink Card
     document.getElementById('homeOpenGameBtn').addEventListener('click', () => {
       activeScreen = 'game';
       if (isValidPlayerIdentity(player, gameState.sessionId)) {
@@ -3561,7 +3568,6 @@
       renderAll();
     });
 
-    // Chat generica eventi
     document.getElementById('toggleChatBtn').addEventListener('click', () => {
       isChatOpen = !isChatOpen;
       if (isChatOpen) {
@@ -3594,7 +3600,6 @@
       await pushState();
     });
 
-    // Drink Card login / switch nickname
     document.getElementById('openDrinkCardBtn').addEventListener('click', async () => {
       const nick = document.getElementById('drinkNickInput').value.trim();
       if (!nick) {
@@ -3657,7 +3662,6 @@
       renderAll();
     });
 
-    // Inserimento in lista per la serata attiva
     document.getElementById('submitListBtn').addEventListener('click', async () => {
       const firstName = document.getElementById('listFirstName').value.trim();
       const lastName = document.getElementById('listLastName').value.trim();
@@ -3685,7 +3689,6 @@
       renderMaster();
     });
 
-    // Caricamento locandina serata da file in Regia Master
     document.getElementById('evPosterFileInput').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       uploadedPosterDataUrl = '';
