@@ -215,7 +215,7 @@
     }
 
     h1 {
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 900;
       text-align: center;
       margin: 4px 0 6px;
@@ -247,13 +247,74 @@
       margin: 0 0 14px;
     }
 
+    /* CARD SERATA IMMINENTE CON BADGE ANIMATO */
+    .imminent-hero-card {
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(236, 72, 153, 0.22), rgba(139, 92, 246, 0.18), rgba(12, 12, 20, 0.96));
+      border: 1.5px solid rgba(244, 114, 182, 0.65);
+      box-shadow: 0 12px 30px rgba(236, 72, 153, 0.18);
+      margin-bottom: 20px;
+    }
+
+    .imminent-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #09090f;
+      background: linear-gradient(90deg, #f9a8d4, #fde047);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      animation: badgeGlow 1.8s ease-in-out infinite;
+    }
+
+    @keyframes badgeGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 168, 212, 0.55); transform: scale(1); }
+      50% { box-shadow: 0 0 14px 3px rgba(249, 168, 212, 0.35); transform: scale(1.03); }
+    }
+
+    .imminent-name {
+      font-size: 17px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .imminent-date {
+      font-size: 12.5px;
+      color: #f9a8d4;
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .btn-quick-list {
+      margin-top: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: #fff;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.32);
+    }
+
+    .btn-quick-list:active { transform: scale(0.98); }
+
+    /* BOX THE 100's IN SECONDA POSIZIONE (SOTTO EVENTI & DRINK CARD) */
     .game-launcher-box {
       padding: 16px;
       border-radius: 18px;
-      background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(139, 92, 246, 0.22));
-      border: 1.5px solid rgba(244, 114, 182, 0.55);
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(139, 92, 246, 0.2));
+      border: 1.5px solid rgba(244, 114, 182, 0.45);
       text-align: center;
-      margin-bottom: 18px;
+      margin-top: 18px;
     }
 
     .game-launcher-badge {
@@ -368,40 +429,6 @@
       color: #fde047;
       margin: 4px 0 6px;
       text-transform: uppercase;
-    }
-
-    .imminent-event-banner {
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(236, 72, 153, 0.14);
-      border: 1px solid rgba(236, 72, 153, 0.48);
-      margin-bottom: 14px;
-    }
-
-    .imminent-tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #09090f;
-      background: #f9a8d4;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 5px;
-    }
-
-    .imminent-name {
-      font-size: 15px;
-      font-weight: 900;
-      color: #fff;
-    }
-
-    .imminent-date {
-      font-size: 12px;
-      color: #f9a8d4;
-      margin-top: 2px;
-      font-weight: 700;
     }
 
     .legend-grid {
@@ -544,11 +571,11 @@
     .events-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
     .event-card {
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
@@ -561,21 +588,21 @@
 
     .event-poster-img {
       width: 100%;
-      max-height: 340px;
+      max-height: 460px;
       object-fit: cover;
       display: block;
       background: #0b0b12;
     }
 
     .event-body {
-      padding: 14px;
+      padding: 16px;
     }
 
     .event-badges-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .event-date-pill {
@@ -605,15 +632,15 @@
 
     .event-title {
       margin: 0 0 6px;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 900;
       color: #fff;
     }
 
     .event-caption {
       margin: 0;
-      font-size: 13px;
-      line-height: 1.45;
+      font-size: 13.5px;
+      line-height: 1.5;
       color: #cbd5e1;
       white-space: pre-line;
     }
@@ -1529,7 +1556,7 @@
   <header class="topbar">
     <div class="brand-left">
       <img id="homeBrandBtn" class="header-brand-logo" src="./chaos_logo_2.png" alt="CHAOS" title="Torna alla Home" />
-      <span class="badge-ep">CHAOS • LISTE &amp; DRINK CARD</span>
+      <span class="badge-ep">CHAOS • LISTE &amp; EVENTI</span>
     </div>
     <div class="top-actions">
       <div id="liveIndicator" class="live-pill" title="Stato sincronizzazione">
@@ -1542,24 +1569,55 @@
 
   <main class="container">
 
-    <!-- FACCIATA HOME: LOGO + ACCESSO THE 100's + DRINK CARD + LISTA SERATA IMMINENTE + CALENDARIO EVENTI -->
+    <!-- FACCIATA HOME (MODALITÀ PRE-SERATA): LOGO + SERATA IMMINENTE + LISTA + CALENDARIO EVENTI + DRINK CARD + THE 100's -->
     <div id="homeView">
       <section class="card">
         <div class="logo-wrap">
           <img class="brand-logo-img" src="./chaos_logo_2.png" alt="CHAOS" />
         </div>
         <h1>CHAOS</h1>
-        <p class="subtitle">Mettiti in lista per la serata imminente, raccogli i timbri sulla tua <strong>Drink Card</strong> oppure entra in <strong>THE 100's</strong>.</p>
+        <p class="subtitle">Scopri la serata imminente, mettiti in lista e consulta il calendario eventi.</p>
 
-        <div class="game-launcher-box">
-          <div class="game-launcher-badge">🎮 SEZIONE GIOCO LIVE</div>
-          <h2 style="margin:0 0 6px; font-size:18px; font-weight:900;">THE 100's — EPISODIO ZERO</h2>
-          <p class="section-sub" style="margin-bottom:12px;">Check-in bracciale 1–100, voto musicale in 4 round, Vibe, 10 Missioni e Ruota del Master.</p>
-          <button id="openThe100sBtn" class="btn-primary">ENTRA IN THE 100's</button>
+        <!-- 1. CARD SERATA IMMINENTE IN EVIDENZA CON BADGE ANIMATO & BOTTONE RAPIDO -->
+        <div class="imminent-hero-card">
+          <span class="imminent-tag">🔥 SERATA IMMINENTE</span>
+          <div id="imminentEventTitle" class="imminent-name">CHAOS • THE 100's — EPISODIO ZERO</div>
+          <div id="imminentEventDate" class="imminent-date">Prossima serata CHAOS</div>
+          <button type="button" id="quickScrollToListBtn" class="btn-quick-list">📋 Mettiti in lista ora</button>
         </div>
 
-        <!-- DRINK CARD FEDELTÀ (1-10) LEGATA AL NICKNAME -->
-        <div style="margin-bottom:20px;">
+        <!-- 2. MODULO INSERIMENTO IN LISTA -->
+        <div id="listFormSection">
+          <h2 class="section-title">📋 Mettiti in Lista</h2>
+          <p class="section-sub">L'inserimento in lista è attivo esclusivamente per la <strong>serata imminente</strong>:</p>
+
+          <label for="listFirstName">Nome</label>
+          <input id="listFirstName" type="text" maxlength="40" placeholder="Es. Marco" />
+
+          <label for="listLastName">Cognome</label>
+          <input id="listLastName" type="text" maxlength="40" placeholder="Es. Rossi" />
+
+          <label for="listPhone">Cellulare</label>
+          <input id="listPhone" type="tel" maxlength="25" placeholder="Es. +39 333 1234567" />
+
+          <button id="submitListBtn" class="btn-primary">CONFERMA INSERIMENTO IN LISTA</button>
+
+          <div id="listConfirmationBox" class="list-success-banner hidden"></div>
+
+          <div class="privacy-note">
+            🔒 <strong>Tutela della privacy:</strong> i dati inseriti (Nome, Cognome e Cellulare) vengono salvati in modo riservato e sono visibili esclusivamente all'organizzazione CHAOS per la registrazione in lista e il controllo all'ingresso. Nessun altro cliente può visualizzare l'elenco degli iscritti.
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CALENDARIO EVENTI CON LOCANDINE A SCHEDA GRANDE E DIDASCALIE -->
+      <section class="card" style="margin-top:16px;">
+        <h2 class="section-title">📅 Calendario Eventi</h2>
+        <p class="section-sub">Tutti gli appuntamenti CHAOS con locandine e didascalie.</p>
+        <div id="eventsFeedList" class="events-stack"></div>
+
+        <!-- 4. DRINK CARD FEDELTÀ (1-10) LEGATA AL NICKNAME -->
+        <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--border);">
           <h2 class="section-title">🍹 Drink Card CHAOS (1 – 10)</h2>
           <p class="section-sub">Ogni drink acquistato vale 1 timbro convalidato dallo staff. Raggiunti <strong>10 timbri</strong> hai diritto a <strong>1 Drink Omaggio</strong>!</p>
 
@@ -1591,37 +1649,13 @@
           </div>
         </div>
 
-        <h2 class="section-title">📋 Mettiti in Lista</h2>
-        <p class="section-sub">L'inserimento in lista è attivo esclusivamente per la <strong>serata imminente</strong>:</p>
-
-        <div class="imminent-event-banner">
-          <span class="imminent-tag">🔥 SERATA IMMINENTE</span>
-          <div id="imminentEventTitle" class="imminent-name">CHAOS • THE 100's — EPISODIO ZERO</div>
-          <div id="imminentEventDate" class="imminent-date">Prossima serata CHAOS</div>
+        <!-- 5. BOX THE 100's IN SECONDA POSIZIONE -->
+        <div class="game-launcher-box">
+          <div class="game-launcher-badge">🎮 SEZIONE GIOCO LIVE</div>
+          <h2 style="margin:0 0 6px; font-size:18px; font-weight:900;">THE 100's — EPISODIO ZERO</h2>
+          <p class="section-sub" style="margin-bottom:12px;">Check-in bracciale 1–100, voto musicale in 4 round, Vibe, 10 Missioni e Ruota del Master.</p>
+          <button id="openThe100sBtn" class="btn-primary">ENTRA IN THE 100's</button>
         </div>
-
-        <label for="listFirstName">Nome</label>
-        <input id="listFirstName" type="text" maxlength="40" placeholder="Es. Marco" />
-
-        <label for="listLastName">Cognome</label>
-        <input id="listLastName" type="text" maxlength="40" placeholder="Es. Rossi" />
-
-        <label for="listPhone">Cellulare</label>
-        <input id="listPhone" type="tel" maxlength="25" placeholder="Es. +39 333 1234567" />
-
-        <button id="submitListBtn" class="btn-primary">CONFERMA INSERIMENTO IN LISTA</button>
-
-        <div id="listConfirmationBox" class="list-success-banner hidden"></div>
-
-        <div class="privacy-note">
-          🔒 <strong>Tutela della privacy:</strong> i dati inseriti (Nome, Cognome e Cellulare) vengono salvati in modo riservato e sono visibili esclusivamente all'organizzazione CHAOS per la registrazione in lista e il controllo all'ingresso. Nessun altro cliente può visualizzare l'elenco degli iscritti.
-        </div>
-      </section>
-
-      <section class="card" style="margin-top:16px;">
-        <h2 class="section-title">📅 Calendario Eventi</h2>
-        <p class="section-sub">Tutti gli appuntamenti CHAOS con locandine e didascalie.</p>
-        <div id="eventsFeedList" class="events-stack"></div>
 
         <div class="sponsor-card">
           <div class="sponsor-badge-row">
@@ -2020,7 +2054,7 @@
   </main>
 
   <script>
-    const BUILD_TAG = 'v9_2026_12_06_drink_card_1_10';
+    const BUILD_TAG = 'v10_2026_12_06_preserata_order';
     const CHAOS_LOGO_SRC = './chaos_logo_2.png';
 
     const GENRES = {
@@ -2076,9 +2110,9 @@
     const STAFF_PIN = '2026';
     const DEFAULT_DB_URL = 'https://iconika-100s-default-rtdb.europe-west1.firebasedatabase.app';
 
-    const STORAGE_KEY = 'chaos_100s_state_v9';
-    const PLAYER_KEY = 'chaos_100s_player_v9';
-    const DRINK_NICK_KEY = 'chaos_drink_card_nick_v9';
+    const STORAGE_KEY = 'chaos_100s_state_v10';
+    const PLAYER_KEY = 'chaos_100s_player_v10';
+    const DRINK_NICK_KEY = 'chaos_drink_card_nick_v10';
     const DB_KEY = 'chaos_100s_db_url';
 
     function isValidStaffPin(enteredPin) {
@@ -3255,7 +3289,6 @@
         });
       }
 
-      // Render Drink Cards in Master
       const cardsList = Object.values(getDrinkCardsMap());
       document.getElementById('drinkCardsCountBadge').textContent = `${cardsList.length} card`;
       const masterDrinkBox = document.getElementById('masterDrinkCardsList');
@@ -3297,7 +3330,6 @@
         });
       }
 
-      // Render gestione eventi in Master
       const masterEvBox = document.getElementById('masterEventsList');
       masterEvBox.innerHTML = evs.map(ev => {
         const isNext = ev.id === imminent.id;
@@ -3453,6 +3485,18 @@
       gameState.verdictColor = winner;
       pushState();
     }
+
+    // Bottone rapido "Mettiti in lista ora" nella Card Serata Imminente
+    document.getElementById('quickScrollToListBtn').addEventListener('click', () => {
+      const target = document.getElementById('listFormSection');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => {
+          const firstNameInput = document.getElementById('listFirstName');
+          if (firstNameInput) firstNameInput.focus();
+        }, 350);
+      }
+    });
 
     // Drink Card login / switch nickname
     document.getElementById('openDrinkCardBtn').addEventListener('click', async () => {
@@ -3954,4 +3998,4 @@
     renderAll();
   </script>
 </body>
-  </html>
+        </html>
