@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CHAOS • Eventi, Liste & THE 100's</title>
+  <title>CHAOS • Eventi, Liste, Drink Card & THE 100's</title>
   <style>
     :root {
       --bg: #07070c;
@@ -267,6 +267,107 @@
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
+    }
+
+    /* DRINK CARD STYLES */
+    .drink-card-shell {
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(234, 179, 8, 0.14), rgba(236, 72, 153, 0.14), rgba(14, 14, 24, 0.96));
+      border: 1.5px solid rgba(250, 204, 21, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .drink-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .drink-nick-badge {
+      font-size: 13px;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .drink-count-pill {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.2);
+      border: 1px solid rgba(250, 204, 21, 0.6);
+      color: #fef08a;
+    }
+
+    .drink-stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .drink-stamp-btn {
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.35);
+      color: #94a3b8;
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.2s, background 0.2s;
+      padding: 4px;
+    }
+
+    .drink-stamp-btn.next-available {
+      border: 1.5px solid #facc15;
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.12);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.25);
+    }
+
+    .drink-stamp-btn.next-available:active {
+      transform: scale(0.95);
+    }
+
+    .drink-stamp-btn.stamped {
+      border: 1.5px solid #6ee7b7;
+      background: linear-gradient(145deg, #10b981, #047857);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.35);
+      cursor: default;
+    }
+
+    .drink-stamp-btn.locked {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .drink-free-banner {
+      margin-top: 12px;
+      padding: 16px 14px;
+      border-radius: 16px;
+      background: linear-gradient(155deg, #2b153c, #12101e);
+      border: 2px solid #facc15;
+      text-align: center;
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.35);
+    }
+
+    .drink-free-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #fde047;
+      margin: 4px 0 6px;
+      text-transform: uppercase;
     }
 
     .imminent-event-banner {
@@ -1428,7 +1529,7 @@
   <header class="topbar">
     <div class="brand-left">
       <img id="homeBrandBtn" class="header-brand-logo" src="./chaos_logo_2.png" alt="CHAOS" title="Torna alla Home" />
-      <span class="badge-ep">CHAOS • LISTE &amp; THE 100's</span>
+      <span class="badge-ep">CHAOS • LISTE &amp; DRINK CARD</span>
     </div>
     <div class="top-actions">
       <div id="liveIndicator" class="live-pill" title="Stato sincronizzazione">
@@ -1441,20 +1542,53 @@
 
   <main class="container">
 
-    <!-- FACCIATA HOME: LOGO + ACCESSO THE 100's + LISTA SERATA IMMINENTE + CALENDARIO EVENTI -->
+    <!-- FACCIATA HOME: LOGO + ACCESSO THE 100's + DRINK CARD + LISTA SERATA IMMINENTE + CALENDARIO EVENTI -->
     <div id="homeView">
       <section class="card">
         <div class="logo-wrap">
           <img class="brand-logo-img" src="./chaos_logo_2.png" alt="CHAOS" />
         </div>
         <h1>CHAOS</h1>
-        <p class="subtitle">Mettiti in lista per la serata imminente, consulta i prossimi appuntamenti oppure entra in <strong>THE 100's</strong>.</p>
+        <p class="subtitle">Mettiti in lista per la serata imminente, raccogli i timbri sulla tua <strong>Drink Card</strong> oppure entra in <strong>THE 100's</strong>.</p>
 
         <div class="game-launcher-box">
           <div class="game-launcher-badge">🎮 SEZIONE GIOCO LIVE</div>
           <h2 style="margin:0 0 6px; font-size:18px; font-weight:900;">THE 100's — EPISODIO ZERO</h2>
           <p class="section-sub" style="margin-bottom:12px;">Check-in bracciale 1–100, voto musicale in 4 round, Vibe, 10 Missioni e Ruota del Master.</p>
           <button id="openThe100sBtn" class="btn-primary">ENTRA IN THE 100's</button>
+        </div>
+
+        <!-- DRINK CARD FEDELTÀ (1-10) LEGATA AL NICKNAME -->
+        <div style="margin-bottom:20px;">
+          <h2 class="section-title">🍹 Drink Card CHAOS (1 – 10)</h2>
+          <p class="section-sub">Ogni drink acquistato vale 1 timbro convalidato dallo staff. Raggiunti <strong>10 timbri</strong> hai diritto a <strong>1 Drink Omaggio</strong>!</p>
+
+          <div id="drinkCardLoginBox">
+            <label for="drinkNickInput">Il tuo Nickname</label>
+            <input id="drinkNickInput" type="text" maxlength="25" placeholder="Es. Marco99" />
+            <button id="openDrinkCardBtn" class="btn-primary">APRI LA MIA DRINK CARD</button>
+          </div>
+
+          <div id="drinkCardActiveBox" class="drink-card-shell hidden">
+            <div class="drink-card-top">
+              <div>
+                <div style="font-size:10px; font-weight:900; letter-spacing:0.08em; color:#f9a8d4; text-transform:uppercase;">TESSERA FEDELTÀ</div>
+                <div id="drinkCardOwnerLabel" class="drink-nick-badge">Nickname</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span id="drinkCardProgressPill" class="drink-count-pill">0 / 10</span>
+                <button id="switchDrinkNickBtn" class="btn-master-toggle" style="font-size:11px; padding:4px 8px;">Cambia</button>
+              </div>
+            </div>
+
+            <div id="drinkStampsGrid" class="drink-stamps-grid"></div>
+
+            <p id="drinkCardHintText" style="font-size:11.5px; color:#cbd5e1; margin:4px 0 0; text-align:center;">
+              Mostra questa scheda al bar: lo staff spunterà il prossimo numero con il PIN Staff.
+            </p>
+
+            <div id="drinkFreeRewardArea" class="hidden"></div>
+          </div>
         </div>
 
         <h2 class="section-title">📋 Mettiti in Lista</h2>
@@ -1714,7 +1848,7 @@
     <!-- PIN MASTER -->
     <section id="masterPinView" class="card hidden">
       <h2 style="margin:0 0 6px; text-align:center;">Accesso Regia Master</h2>
-      <p class="subtitle">Inserisci il PIN per gestire liste, eventi/locandine, round e QR Code.</p>
+      <p class="subtitle">Inserisci il PIN per gestire liste, eventi/locandine, Drink Card e round.</p>
       <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Inserisci il PIN Master" />
       <div class="btn-row">
         <button id="cancelPinBtn" class="btn-secondary">Annulla</button>
@@ -1753,6 +1887,17 @@
         </div>
         <div id="masterGuestList" class="log-box" style="max-height:240px;">
           <div class="log-row"><span style="color:var(--muted);">Nessun iscritto in lista al momento</span></div>
+        </div>
+      </div>
+
+      <!-- MONITORAGGIO DRINK CARD (1-10) -->
+      <div class="master-section">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+          <h3 style="margin:0;">Drink Card (1 – 10) &amp; Omaggi</h3>
+          <span id="drinkCardsCountBadge" class="mission-progress-pill">0 card</span>
+        </div>
+        <div id="masterDrinkCardsList" class="log-box" style="max-height:180px;">
+          <div class="log-row"><span style="color:var(--muted);">Nessuna Drink Card aperta ancora</span></div>
         </div>
       </div>
 
@@ -1875,12 +2020,12 @@
   </main>
 
   <script>
-    const BUILD_TAG = 'v8_2026_12_06_imminent_list_only';
+    const BUILD_TAG = 'v9_2026_12_06_drink_card_1_10';
     const CHAOS_LOGO_SRC = './chaos_logo_2.png';
 
     const GENRES = {
       red: { name: 'ROSSO', genre: 'TECHNO HOUSE', hex: '#ef4444', bg: 'linear-gradient(145deg, #ef4444, #991b1b)' },
-      blue: { name: 'BLU', genre: 'REGGAETON', hex: '#3b82f6', bg: 'linear-gradient(145deg, #3b82f6, #1e3a8a)' },
+      blue: { name: 'BLU', genre: 'REGGAETON', hex: '#3b82f6', bg: 'linear-gradient(145deg, #3b82f6, #1e40af)' },
       green: { name: 'VERDE', genre: 'COMMERCIAL', hex: '#10b981', bg: 'linear-gradient(145deg, #10b981, #064e3b)' },
       yellow: { name: 'GIALLO', genre: 'STRAPOP', hex: '#eab308', bg: 'linear-gradient(145deg, #eab308, #854d0e)' }
     };
@@ -1931,8 +2076,9 @@
     const STAFF_PIN = '2026';
     const DEFAULT_DB_URL = 'https://iconika-100s-default-rtdb.europe-west1.firebasedatabase.app';
 
-    const STORAGE_KEY = 'chaos_100s_state_v8';
-    const PLAYER_KEY = 'chaos_100s_player_v8';
+    const STORAGE_KEY = 'chaos_100s_state_v9';
+    const PLAYER_KEY = 'chaos_100s_player_v9';
+    const DRINK_NICK_KEY = 'chaos_drink_card_nick_v9';
     const DB_KEY = 'chaos_100s_db_url';
 
     function isValidStaffPin(enteredPin) {
@@ -1973,12 +2119,15 @@
       missionWinner: null,
       guestList: [],
       events: DEFAULT_EVENTS.slice(),
+      drinkCards: {},
       updatedAt: Date.now()
     };
 
     let rawPlayer = JSON.parse(localStorage.getItem(PLAYER_KEY) || 'null');
     let player = isValidPlayerIdentity(rawPlayer, gameState.sessionId) ? rawPlayer : null;
     if (!player) localStorage.removeItem(PLAYER_KEY);
+
+    let activeDrinkNick = (localStorage.getItem(DRINK_NICK_KEY) || '').trim();
 
     let dbUrl = new URLSearchParams(window.location.search).get('db') || localStorage.getItem(DB_KEY) || DEFAULT_DB_URL;
     if (dbUrl) {
@@ -2002,6 +2151,7 @@
     let lastAnnouncedVerdictKey = '';
     let uploadedPosterDataUrl = '';
     let openPosterFormEventId = '';
+    let deletedEventIds = new Set();
 
     function triggerVibrate(pattern) {
       if (navigator.vibrate) {
@@ -2009,11 +2159,47 @@
       }
     }
 
+    function normalizeNickKey(nick) {
+      return String(nick || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, '_');
+    }
+
+    function getDrinkCardsMap() {
+      return gameState.drinkCards && typeof gameState.drinkCards === 'object'
+        ? gameState.drinkCards
+        : {};
+    }
+
+    function getDrinkCardForNick(nick) {
+      const key = normalizeNickKey(nick);
+      if (!key) return null;
+      const cards = getDrinkCardsMap();
+      if (!cards[key]) {
+        return {
+          key,
+          nick: String(nick).trim(),
+          stamps: 0,
+          redeemed: false,
+          completedCycles: 0,
+          updatedAt: Date.now()
+        };
+      }
+      return Object.assign({
+        key,
+        nick: String(nick).trim(),
+        stamps: 0,
+        redeemed: false,
+        completedCycles: 0
+      }, cards[key]);
+    }
+
     function getEventsList() {
-      const list = Array.isArray(gameState.events) && gameState.events.length > 0
-        ? gameState.events
-        : DEFAULT_EVENTS;
-      return list.map((ev, idx) => Object.assign({}, ev, {
+      const rawList = Array.isArray(gameState.events) ? gameState.events : [];
+      const filtered = rawList.filter(ev => ev && !deletedEventIds.has(ev.id));
+      const base = filtered.length > 0 ? filtered : DEFAULT_EVENTS.slice();
+      return base.map(ev => Object.assign({}, ev, {
         isImminent: Boolean(ev.isImminent),
         allowPosterList: Boolean(ev.allowPosterList)
       }));
@@ -2095,6 +2281,7 @@
           duration: gameState.duration,
           verdictColor: gameState.verdictColor,
           events: getEventsList(),
+          drinkCards: getDrinkCardsMap(),
           updatedAt: gameState.updatedAt
         };
 
@@ -2164,6 +2351,9 @@
             if (!Array.isArray(merged.guestList)) {
               merged.guestList = [];
             }
+            if (!merged.drinkCards || typeof merged.drinkCards !== 'object') {
+              merged.drinkCards = {};
+            }
             gameState = merged;
             if (!gameState.sessionId) gameState.sessionId = createSessionId();
             gameState.activePlayers = getSessionActivePlayers();
@@ -2213,7 +2403,138 @@
       await pushState();
     }
 
+    function renderDrinkCardSection() {
+      const loginBox = document.getElementById('drinkCardLoginBox');
+      const activeBox = document.getElementById('drinkCardActiveBox');
+
+      if (!activeDrinkNick) {
+        loginBox.classList.remove('hidden');
+        activeBox.classList.add('hidden');
+        return;
+      }
+
+      loginBox.classList.add('hidden');
+      activeBox.classList.remove('hidden');
+
+      const card = getDrinkCardForNick(activeDrinkNick);
+      const stamps = Math.min(10, Math.max(0, Number(card.stamps) || 0));
+      const cyclesText = card.completedCycles > 0 ? ` • ${card.completedCycles} omaggi già riscattati` : '';
+
+      document.getElementById('drinkCardOwnerLabel').textContent = `${card.nick}${cyclesText}`;
+      document.getElementById('drinkCardProgressPill').textContent = `${stamps} / 10`;
+
+      const gridEl = document.getElementById('drinkStampsGrid');
+      let cellsHtml = '';
+      for (let i = 1; i <= 10; i++) {
+        const isStamped = i <= stamps;
+        const isNext = i === stamps + 1 && stamps < 10;
+        const cls = isStamped ? 'stamped' : (isNext ? 'next-available' : 'locked');
+        cellsHtml += `
+          <button type="button" class="drink-stamp-btn ${cls}" data-stamp-num="${i}" ${isStamped || !isNext ? 'disabled' : ''}>
+            <span>${isStamped ? '🍹' : i}</span>
+            <span style="font-size:9px; font-weight:800;">${isStamped ? 'OK' : (isNext ? 'SPUNTA' : '')}</span>
+          </button>
+        `;
+      }
+      gridEl.innerHTML = cellsHtml;
+
+      gridEl.querySelectorAll('.drink-stamp-btn.next-available').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const num = Number(btn.dataset.stampNum);
+          const enteredPin = prompt(`Inserisci il PIN Staff per spuntare il drink #${num} di ${card.nick}:`);
+          if (enteredPin === null) return;
+          if (!isValidStaffPin(enteredPin)) {
+            alert('PIN Staff non valido.');
+            return;
+          }
+
+          await pullState();
+          const freshCard = getDrinkCardForNick(activeDrinkNick);
+          const nextStamps = Math.min(10, (Number(freshCard.stamps) || 0) + 1);
+          gameState.drinkCards = getDrinkCardsMap();
+          gameState.drinkCards[freshCard.key] = Object.assign({}, freshCard, {
+            nick: activeDrinkNick,
+            stamps: nextStamps,
+            redeemed: nextStamps < 10 ? false : Boolean(freshCard.redeemed),
+            updatedAt: Date.now()
+          });
+          triggerVibrate(nextStamps === 10 ? [140, 60, 180] : 35);
+          await pushState();
+        });
+      });
+
+      const rewardArea = document.getElementById('drinkFreeRewardArea');
+      const hintText = document.getElementById('drinkCardHintText');
+
+      if (stamps >= 10) {
+        hintText.classList.add('hidden');
+        rewardArea.classList.remove('hidden');
+
+        if (!card.redeemed) {
+          rewardArea.innerHTML = `
+            <div class="drink-free-banner">
+              <div style="font-size:28px;">🎉🍹</div>
+              <div style="font-size:11px; font-weight:900; letter-spacing:0.1em; color:#f9a8d4;">10 TIMBRI COMPLETATI!</div>
+              <div class="drink-free-title">1 DRINK GRATUITO</div>
+              <p style="font-size:12px; color:#e2e8f0; margin:0 0 8px;">
+                Mostra questa schermata al bar per ricevere il tuo drink omaggio (<strong>${escapeHtml(card.nick)}</strong>).
+              </p>
+              <div id="drinkFreeClock" class="live-clock" style="margin:6px 0 10px;">${new Date().toLocaleTimeString('it-IT')}</div>
+              <button type="button" id="redeemDrinkCardBtn" class="btn-primary">CONVALIDA DRINK OMAGGIO (PIN STAFF)</button>
+            </div>
+          `;
+          document.getElementById('redeemDrinkCardBtn').addEventListener('click', async () => {
+            const enteredPin = prompt(`Inserisci il PIN Staff per convalidare il DRINK OMAGGIO di ${card.nick}:`);
+            if (enteredPin === null) return;
+            if (!isValidStaffPin(enteredPin)) {
+              alert('PIN Staff non valido.');
+              return;
+            }
+            await pullState();
+            const freshCard = getDrinkCardForNick(activeDrinkNick);
+            gameState.drinkCards = getDrinkCardsMap();
+            gameState.drinkCards[freshCard.key] = Object.assign({}, freshCard, {
+              nick: activeDrinkNick,
+              stamps: 10,
+              redeemed: true,
+              completedCycles: (Number(freshCard.completedCycles) || 0) + 1,
+              updatedAt: Date.now()
+            });
+            triggerVibrate(60);
+            await pushState();
+          });
+        } else {
+          rewardArea.innerHTML = `
+            <div class="drink-free-banner" style="border-color:#10b981;">
+              <div style="font-size:24px; margin-bottom:4px;">✅</div>
+              <div style="font-size:15px; font-weight:900; color:#6ee7b7; margin-bottom:6px;">DRINK OMAGGIO RITIRATO</div>
+              <p style="font-size:12px; color:#cbd5e1; margin:0 0 10px;">Vuoi iniziare una nuova raccolta da 1 a 10?</p>
+              <button type="button" id="restartDrinkCardBtn" class="btn-secondary">INIZIA NUOVA DRINK CARD (1 – 10)</button>
+            </div>
+          `;
+          document.getElementById('restartDrinkCardBtn').addEventListener('click', async () => {
+            await pullState();
+            const freshCard = getDrinkCardForNick(activeDrinkNick);
+            gameState.drinkCards = getDrinkCardsMap();
+            gameState.drinkCards[freshCard.key] = Object.assign({}, freshCard, {
+              nick: activeDrinkNick,
+              stamps: 0,
+              redeemed: false,
+              updatedAt: Date.now()
+            });
+            await pushState();
+          });
+        }
+      } else {
+        hintText.classList.remove('hidden');
+        rewardArea.classList.add('hidden');
+        rewardArea.innerHTML = '';
+      }
+    }
+
     function renderHomeSections() {
+      renderDrinkCardSection();
+
       const events = getEventsList();
       const imminent = getImminentEvent();
 
@@ -2891,7 +3212,6 @@
       const evs = getEventsList();
       const imminent = getImminentEvent();
 
-      // Popola filtro lista iscritti in Master
       const filterSelect = document.getElementById('masterGuestFilterSelect');
       const prevFilter = filterSelect.value || 'ALL';
       const uniqueTitles = Array.from(new Set(
@@ -2931,6 +3251,48 @@
               item.id === gid ? Object.assign({}, item, { checked: !item.checked }) : item
             );
             await pushState();
+          });
+        });
+      }
+
+      // Render Drink Cards in Master
+      const cardsList = Object.values(getDrinkCardsMap());
+      document.getElementById('drinkCardsCountBadge').textContent = `${cardsList.length} card`;
+      const masterDrinkBox = document.getElementById('masterDrinkCardsList');
+      if (cardsList.length === 0) {
+        masterDrinkBox.innerHTML = '<div class="log-row"><span style="color:var(--muted);">Nessuna Drink Card aperta ancora</span></div>';
+      } else {
+        masterDrinkBox.innerHTML = cardsList
+          .sort((a, b) => (b.stamps || 0) - (a.stamps || 0))
+          .map(c => {
+            const st = Math.min(10, Number(c.stamps) || 0);
+            const statusText = st >= 10
+              ? (c.redeemed ? 'OMAGGIO RITIRATO ✓' : 'OMAGGIO PRONTO!')
+              : `${st} / 10`;
+            const statusColor = st >= 10 ? (c.redeemed ? '#6ee7b7' : '#fde047') : '#f9a8d4';
+            return `
+              <div class="log-row" style="align-items:center;">
+                <span><strong>${escapeHtml(c.nick)}</strong> (Cicli: ${c.completedCycles || 0})</span>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <strong style="color:${statusColor};">${statusText}</strong>
+                  <button type="button" class="btn-mini-check" style="padding:3px 7px; font-size:10px;" data-reset-dcard="${escapeHtml(c.key)}">Reset</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+        masterDrinkBox.querySelectorAll('[data-reset-dcard]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const k = btn.dataset.resetDcard;
+            if (!confirm('Vuoi azzerare i timbri di questa Drink Card?')) return;
+            const cards = getDrinkCardsMap();
+            if (cards[k]) {
+              cards[k].stamps = 0;
+              cards[k].redeemed = false;
+              cards[k].updatedAt = Date.now();
+              gameState.drinkCards = cards;
+              await pushState();
+            }
           });
         });
       }
@@ -2977,8 +3339,13 @@
       masterEvBox.querySelectorAll('[data-evid]').forEach(btn => {
         btn.addEventListener('click', async () => {
           const idToDel = btn.dataset.evid;
-          const remaining = getEventsList().filter(e => e.id !== idToDel);
-          gameState.events = remaining.length > 0 ? remaining : DEFAULT_EVENTS.slice();
+          deletedEventIds.add(idToDel);
+          const remaining = (Array.isArray(gameState.events) ? gameState.events : [])
+            .filter(e => e && e.id !== idToDel && !deletedEventIds.has(e.id));
+          if (remaining.length > 0 && !remaining.some(e => e.isImminent)) {
+            remaining[0].isImminent = true;
+          }
+          gameState.events = remaining;
           await pushState();
         });
       });
@@ -3038,10 +3405,11 @@
     }
 
     setInterval(() => {
+      const nowStr = new Date().toLocaleTimeString('it-IT');
       const clockEl = document.getElementById('liveClock');
-      if (clockEl) {
-        clockEl.textContent = new Date().toLocaleTimeString('it-IT');
-      }
+      if (clockEl) clockEl.textContent = nowStr;
+      const drinkClockEl = document.getElementById('drinkFreeClock');
+      if (drinkClockEl) drinkClockEl.textContent = nowStr;
 
       const banner = document.getElementById('masterStatusBanner');
       if (gameState.phase === 'voting') {
@@ -3085,6 +3453,34 @@
       gameState.verdictColor = winner;
       pushState();
     }
+
+    // Drink Card login / switch nickname
+    document.getElementById('openDrinkCardBtn').addEventListener('click', async () => {
+      const nick = document.getElementById('drinkNickInput').value.trim();
+      if (!nick) {
+        alert('Inserisci il tuo Nickname per aprire la Drink Card.');
+        return;
+      }
+      activeDrinkNick = nick;
+      localStorage.setItem(DRINK_NICK_KEY, activeDrinkNick);
+      await pullState();
+      const cards = getDrinkCardsMap();
+      const cardObj = getDrinkCardForNick(activeDrinkNick);
+      if (!cards[cardObj.key]) {
+        cards[cardObj.key] = cardObj;
+        gameState.drinkCards = cards;
+        await pushState();
+      } else {
+        renderDrinkCardSection();
+      }
+    });
+
+    document.getElementById('switchDrinkNickBtn').addEventListener('click', () => {
+      activeDrinkNick = '';
+      localStorage.removeItem(DRINK_NICK_KEY);
+      document.getElementById('drinkNickInput').value = '';
+      renderDrinkCardSection();
+    });
 
     document.getElementById('openThe100sBtn').addEventListener('click', () => {
       activeScreen = 'game';
